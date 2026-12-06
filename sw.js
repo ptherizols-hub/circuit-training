@@ -1,0 +1,26 @@
+const CACHE_VERSION = 'circuit-static-v1.0.1';
+const ASSETS = [
+  './', './index.html', './app.css', './app.js', './data.js', './profiles.js', './db.js',
+  './circuit.js', './session.js', './workout.js', './audio.js', './generator.js', './transfer.js', './manifest.webmanifest', './assets/icon-192.png', './assets/icon-512.png',
+];
+self.addEventListener('install', event => {
+  event.waitUntil(caches.open(CACHE_VERSION).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
+});
+self.addEventListener('activate', event => {
+  event.waitUntil(Promise.all([
+    caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('circuit-static-') && k !== CACHE_VERSION).map(k => caches.delete(k)))),
+    self.clients.claim(),
+  ]));
+});
+self.addEventListener('fetch', event => {
+  const req = event.request;
+  if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
+  // Ressources mises en cache à l'installation. Aucune donnée utilisateur ne transite par le SW.
+  event.respondWith(caches.match(req).then(cached => cached || fetch(req).then(response => {
+    if (response.ok && response.type === 'basic') {
+      const clone = response.clone();
+      event.waitUntil(caches.open(CACHE_VERSION).then(cache => cache.put(req, clone)));
+    }
+    return response;
+  }).catch(() => req.mode === 'navigate' ? caches.match('./index.html') : Response.error())));
+});

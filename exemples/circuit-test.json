@@ -1,0 +1,1 @@
+{"version":1,"type":"circuits","exercises":[],"circuits":[{"id":"example-test-circuit","name":"Test import","rounds":1,"preparation":5,"restExercise":10,"restRound":60,"items":[{"id":"example-item-1","exerciseId":"ex-dead-bug","mode":"reps","value":8},{"id":"example-item-2","exerciseId":"ex-plank","mode":"time","value":15}]}]}

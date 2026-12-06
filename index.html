@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1112">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Bibliothèque d’exercices et créateur de circuits de training. Application personnelle sans compte.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Circuit">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./assets/icon-192.png">
+  <link rel="icon" type="image/png" href="./assets/icon-192.png">
+  <link rel="stylesheet" href="./app.css">
+  <title>Circuit Training</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand" aria-label="Circuit Training">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="brand-type">CIRCUIT<span>TRAINING</span></span>
+      </div>
+      <button class="icon-button top-settings" type="button" data-action="open-settings" aria-label="Réglages" title="Réglages">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M4.93 4.93l2.12 2.12m9.9 9.9 2.12 2.12M4.93 19.07l2.12-2.12m9.9-9.9 2.12-2.12"/><circle cx="12" cy="12" r="7"/></svg>
+      </button>
+    </header>
+    <main id="view" class="view" tabindex="-1" aria-live="off">
+      <div class="loading"><span class="loading-ring"></span><p>Chargement de ta bibliothèque…</p></div>
+    </main>
+    <nav class="tabbar" aria-label="Navigation principale">
+      <button type="button" data-tab="home" class="tab active" aria-current="page"><span class="tab-icon"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg></span><span>Accueil</span></button>
+      <button type="button" data-tab="exercises" class="tab"><span class="tab-icon"><svg viewBox="0 0 24 24"><path d="m3 9 6-6m6 18 6-6M6 12l6-6m0 12 6-6M4 13l7 7M13 4l7 7"/></svg></span><span>Exercices</span></button>
+      <button type="button" data-tab="circuits" class="tab"><span class="tab-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h4"/></svg></span><span>Circuits</span></button>
+      <button type="button" data-tab="history" class="tab"><span class="tab-icon"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 3 7M3 4v7h7M12 7v5l3 2"/></svg></span><span>Historique</span></button>
+    </nav>
+  </div>
+  <dialog id="modal" aria-label="Édition"><div id="modal-content"></div></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

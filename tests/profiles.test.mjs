@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {INITIAL_EXERCISES,enrichExercise,DEFAULT_SETTINGS} from '../data.js';
+import {PROFILE_FIELDS,profileHTML} from '../profiles.js';
+import {parseTransfer,makeBackup} from '../transfer.js';
+import {eligibleExercises,DEFAULT_CRITERIA} from '../generator.js';
+const state=()=>({exercises:INITIAL_EXERCISES.map(enrichExercise),circuits:[],sessions:[],settings:DEFAULT_SETTINGS});
+test('all 34 unchanged initial exercises have five text fields',()=>{assert.equal(state().exercises.length,34);for(const e of state().exercises)for(const [k] of PROFILE_FIELDS)assert.ok(e[k]?.trim(),`${e.id} ${k}`)});
+test('personalized text and empty fields preserved; renamed exercise not enriched',()=>{const e=INITIAL_EXERCISES[0];assert.equal(enrichExercise({...e,description:'custom',execution:''}).description,'custom');assert.equal(enrichExercise({...e,description:'custom',execution:''}).execution,'');assert.equal(enrichExercise({...e,name:'My variant'}).description,undefined)});
+test('minimal import with no technical id and no profile works',()=>{const e=parseTransfer({version:1,type:'exercises',exercises:[{name:'Minimal',mode:'reps',value:5}]},state()).exercises[0];assert.ok(e.id);assert.equal(e.description,undefined);assert.deepEqual(e.categories,[]);assert.equal(e.wrist,'unknown');assert.equal(eligibleExercises([e],DEFAULT_CRITERIA).length,0);assert.match(profileHTML(e),/Aucune description/)});
+test('enriched import and backup preserve text and optional image',()=>{const s=state();const img='data:image/png;base64,iVBORw0KGgo=';const e=parseTransfer({version:1,type:'exercises',exercises:[{id:'ex-custom',name:'Custom',mode:'time',value:10,description:'Objective',execution:'<script>test</script>',illustration:img}]},s).exercises[0];s.exercises.push(e);const restored=parseTransfer(makeBackup(s),s).exercises.find(x=>x.id===e.id);assert.equal(restored.illustration,img);assert.equal(restored.description,'Objective');assert.match(profileHTML(restored),/&lt;script&gt;/);assert.doesNotMatch(profileHTML(restored),/<script>/)});
+test('invalid optional text and external image rejected',()=>{const s=state();const e={id:'ex-custom',name:'Custom',mode:'reps',value:5};for(const bad of [{description:123},{illustration:'https://example.com/image.jpg'},{illustration:'data:image/svg+xml;base64,abc='}])assert.throws(()=>parseTransfer({version:1,type:'exercises',exercises:[{...e,...bad}]},s))});
