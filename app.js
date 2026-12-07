@@ -1,4 +1,5 @@
-import {PROFILE_FIELDS,showProfile} from './profiles.js';
+import {PROFILE_FIELDS,showProfile,profileHTML} from './profiles.js';
+import {fetchCatalog,availableCatalog,planSharedImport} from './shared-library.js';
 import { DEFAULT_CRITERIA, eligibleExercises, generateCircuit, bounds } from './generator.js';
 import { englishVoices, voiceRate, speakEnglish } from './audio.js';
 import { launchWorkout } from './workout.js';
@@ -70,15 +71,100 @@ function render() {
   if (state.tab === 'circuits') renderCircuits();
   if (state.tab === 'history') renderHistory();
 }
+let sharedCatalog=null,sharedRequest=null,sharedLoading=false,sharedError=false,sharedLastCheck=0,sharedModalCatalog=null,sharedPreviewSignature=null,sharedImporting=false;
+function sharedHomeHTML(){
+  const n=sharedCatalog?availableCatalog(sharedCatalog,state):null;
+  const count=n?n.exercises.length+n.circuits.length:0;
+  const message=sharedLoading?'Recherche des nouveautés…':n?(count?`${n.exercises.length} exercice(s) · ${n.circuits.length} circuit(s) disponibles`:'Aucune nouveauté disponible'):sharedError?'Vérification indisponible. Réessaie avec Internet.':'Consulte les nouveautés publiées sur GitHub.';
+  return `<div class="section-heading"><h2>Bibliothèque partagée</h2>${count?`<span class="pill green">${count} nouveauté(s)</span>`:''}</div><div class="info-note"><p id="shared-status" aria-live="polite">${escapeHTML(message)}</p><button class="btn ${count?'primary':'secondary'} full" data-action="open-shared">Consulter les nouveautés</button><p class="card-sub">Seuls les contenus publics sont récupérés. Tes données restent sur cet appareil.</p></div>`;
+}
+
+function updateSharedHome(){
+  const box=$('#shared-home');
+  if(box)box.innerHTML=sharedHomeHTML();
+}
+
+async function refreshShared(){
+  if(sharedRequest)return sharedRequest;
+  sharedLoading=true;sharedError=false;updateSharedHome();
+  sharedRequest=(async()=>{
+    try{sharedCatalog=await fetchCatalog();}
+    catch(error){sharedCatalog=null;sharedError=true;console.info('Catalogue partagé indisponible',error);}
+    finally{sharedLoading=false;sharedLastCheck=Date.now();sharedRequest=null;updateSharedHome();}
+    return sharedCatalog;
+  })();
+  return sharedRequest;
+}
+
+function sharedSelection(){
+  const ids=kind=>Array.from(modalContent.querySelectorAll(`#shared-list input[data-kind="${kind}"]:checked`),x=>x.value);
+  return {exercises:ids('exercises'),circuits:ids('circuits')};
+}
+
+function updateSharedPreview(){
+  const box=$('#shared-preview'),button=$('#shared-confirm');
+  if(!box||!button||!sharedModalCatalog)return;
+  try{
+    const plan=planSharedImport(sharedModalCatalog,state,sharedSelection());
+    const names=xs=>xs.map(x=>escapeHTML(x.name)).join(' · ');
+    box.innerHTML=`<div class="info-note"><strong>${plan.exercises.length} exercice(s) · ${plan.circuits.length} circuit(s) à importer</strong>${plan.exercises.length?`<p>${names(plan.exercises)}</p>`:''}${plan.circuits.length?`<p>${names(plan.circuits)}</p>`:''}<p class="card-sub">Les exercices nécessaires aux circuits sélectionnés sont inclus automatiquement. Les exercices et circuits déjà présents sont conservés, même personnalisés.</p></div>`;
+    button.disabled=sharedImporting||!plan.exercises.length&&!plan.circuits.length;
+    sharedPreviewSignature=JSON.stringify(plan);
+  }catch(e){box.textContent=e.message;button.disabled=true;sharedPreviewSignature=null;}
+}
+
+function showSharedList(root,catalog){
+  sharedModalCatalog=catalog;
+  const n=availableCatalog(catalog,state);
+  const check=(x,kind)=>`<label class="checkbox-pill"><input type="checkbox" data-kind="${kind}" value="${escapeHTML(x.id)}" checked> ${escapeHTML(x.name)}</label>`;
+  const nameById=id=>catalog.exercises.find(e=>e.id===id)?.name||id;
+  const exerciseCards=n.exercises.map(e=>`<div class="info-note">${check(e,'exercises')}<p class="card-sub">${escapeHTML(formatValue(e.mode,e.value))} · ${escapeHTML(equipmentLabel(e.equipment))}</p><details><summary>Voir la fiche</summary>${profileHTML(e)}</details></div>`).join('');
+  const circuitCards=n.circuits.map(c=>`<div class="info-note">${check(c,'circuits')}<p class="card-sub">${c.rounds} tour(s) · ${escapeHTML(formatDuration(estimateSeconds(c)))}</p><details><summary>Voir le circuit</summary><p>${c.items.map(i=>`${escapeHTML(nameById(i.exerciseId))} · ${escapeHTML(formatValue(i.mode,i.value))}`).join('<br>')}</p></details></div>`).join('');
+  root.innerHTML=exerciseCards||circuitCards?`<p>Choisis les éléments à ajouter à ta bibliothèque locale.</p><div id="shared-list">${exerciseCards?`<h3>Exercices</h3>${exerciseCards}`:''}${circuitCards?`<h3>Circuits</h3>${circuitCards}`:''}</div><div id="shared-preview" aria-live="polite"></div><button id="shared-confirm" class="btn primary full" data-action="confirm-shared">Importer la sélection</button>`:'<p>Aucune nouveauté. Tous les éléments du catalogue sont déjà présents.</p>';
+  updateSharedPreview();
+}
+
+async function openShared(){
+  if(sharedImporting)return;
+  sharedModalCatalog=null;
+  openModal(`${modalHeader('GITHUB','Bibliothèque partagée')}<div class="modal-body" id="shared-modal-body"><p>Recherche des nouveautés…</p></div>`);
+  const root=$('#shared-modal-body');
+  const catalog=await refreshShared();
+  if(!root.isConnected||!modal.open)return;
+  if(!catalog){root.innerHTML='<p>Le catalogue est indisponible. Vérifie ta connexion Internet ; tes données locales restent utilisables.</p><button class="btn secondary full" data-action="open-shared">Réessayer</button>';return;}
+  showSharedList(root,catalog);
+}
+
+async function confirmShared(button){
+  if(sharedImporting||!sharedModalCatalog)return;
+  const selection=sharedSelection(),root=$('#shared-modal-body'),catalog=sharedModalCatalog,signature=sharedPreviewSignature;
+  sharedImporting=true;button.disabled=true;
+  const controls=Array.from(modalContent.querySelectorAll('button,input'));controls.forEach(x=>x.disabled=true);
+  try{
+    await loadState();
+    const plan=planSharedImport(catalog,state,selection);
+    if(JSON.stringify(plan)!==signature){toast('La bibliothèque a changé. Vérifie à nouveau la sélection.',true);return;}
+    if(!plan.exercises.length&&!plan.circuits.length)return;
+    await applyTransfer(plan);
+    await loadState();
+    if(root.isConnected&&modal.open)closeModal();
+    render();toast(`${plan.exercises.length} exercice(s), ${plan.circuits.length} circuit(s) importés`);
+  }finally{
+    sharedImporting=false;controls.forEach(x=>x.disabled=false);
+    if(root.isConnected&&modal.open)updateSharedPreview();
+  }
+}
+
 function renderHome() {
   const favs = orderedCircuits(state.circuits).filter(c => c.favorite).slice(0,3);
   view.innerHTML = `
-    <section class="hero"><div class="eyebrow">TON ESPACE D'ENTRAÎNEMENT · V1.0.1</div>
+    <section class="hero"><div class="eyebrow">TON ESPACE D'ENTRAÎNEMENT · V1.1</div>
       <h1>Construis.<br><em>Progresse.</em></h1>
       <p>Compose des circuits à ton rythme, avec les exercices que tu connais.</p>
       <button class="btn primary" data-action="new-circuit">${glyph('plus')} Créer un circuit ${glyph('arrow')}</button>
     </section>
     <div class="stats-row"><div class="stat"><b>${state.exercises.filter(x => !x.archived).length}</b><span>Exercices</span></div><div class="stat"><b>${state.circuits.length}</b><span>Circuits enregistrés</span></div><div class="stat"><b>${state.circuits.filter(x => x.favorite).length}</b><span>Circuits favoris</span></div></div>
+    <section id="shared-home">${sharedHomeHTML()}</section>
     <div class="section-heading"><h2>Accès rapide</h2></div>
     <div class="quick-grid">
       <button class="quick-card" data-action="new-exercise"><span class="quick-icon">${glyph('plus')}</span><span><strong>Ajouter un exercice</strong><small>Personnalise ta bibliothèque</small></span></button>
@@ -89,7 +175,7 @@ function renderHome() {
     <div class="section-heading"><h2>Mes favoris</h2><button class="text-button" data-action="show-circuits">Voir les circuits →</button></div>
     <div class="card-list">${favs.length ? favs.map(c => circuitCard(c, true)).join('') : `<div class="empty compact"><p>Ajoute un circuit à tes favoris pour le retrouver ici.</p><button class="btn secondary tiny" data-action="show-circuits">Voir mes circuits</button></div>`}</div>
     <div class="section-heading"><h2>Dernière séance</h2></div>${state.sessions.length?historyCard(sortedSessions()[0]):'<p class="card-sub">Aucune séance enregistrée.</p>'}
-    <div class="info-note"><strong>Version 1.0.1.</strong> Tu peux gérer tes exercices et tes circuits. Le moteur de séance est disponible. Générateur disponible. Historique et sauvegardes disponibles.</div>`;
+    <div class="info-note"><strong>Version 1.1.</strong> Tu peux gérer tes exercices et tes circuits. Le moteur de séance est disponible. Générateur disponible. Historique et sauvegardes disponibles.</div>`;
 }
 function renderExercises() {
   const categories = [{id:'all',label:'Tous'}, {id:'favorites',label:'Favoris'}, ...CATEGORIES, {id:'archived',label:'Archivés'}];
@@ -367,7 +453,7 @@ function openSettings() {
   const s=state.settings;
   openModal(`${modalHeader('PRÉFÉRENCES','Réglages')}<form id="settings-form"><div class="modal-body"><p class="card-sub" style="margin-bottom:19px">Valeurs proposées pour la création d’un nouveau circuit. Les circuits déjà enregistrés ne changent pas.</p>
     <div class="form-grid">${formField('Tours par défaut','rounds',s.rounds,'type="number" min="1" max="100" required')}${formField('Repos entre exercices (s)','restExercise',s.restExercise,'type="number" min="0" max="3600" required')}${formField('Repos entre tours (s)','restRound',s.restRound,'type="number" min="0" max="3600" required')}${formField('Préparation (s)','preparation',s.preparation,'type="number" min="0" max="3600" required')}</div>
-    <hr class="soft"><label class="checkbox-pill"><input type="checkbox" name="voice" ${s.voice!==false?'checked':''}> Annonces vocales (anglais)</label><label class="checkbox-pill"><input type="checkbox" name="sound" ${s.sound!==false?'checked':''}> Signaux sonores</label><div class="form-grid" style="margin-top:16px"><label>Voix anglaise<select name="voiceURI" id="voice-select"></select></label><label>Vitesse<select name="voiceRate">${[.7,.8,.9,1,1.1,1.2,1.3].map(n=>`<option value="${n}" ${voiceRate(s.voiceRate)===n?'selected':''}>${n.toFixed(1)}×</option>`).join('')}</select></label></div><button type="button" class="btn secondary full" style="margin-top:12px" data-action="preview-voice">Écouter la voix</button><p class="card-sub" id="voice-status" style="margin-top:8px"></p><hr class="soft"><button type="button" class="btn secondary full" data-action="open-transfer">Import et sauvegarde JSON</button><div class="card-sub">Version 1.0.1 · Stockage local IndexedDB · Aucun compte ni serveur de données.</div>
+    <hr class="soft"><label class="checkbox-pill"><input type="checkbox" name="voice" ${s.voice!==false?'checked':''}> Annonces vocales (anglais)</label><label class="checkbox-pill"><input type="checkbox" name="sound" ${s.sound!==false?'checked':''}> Signaux sonores</label><div class="form-grid" style="margin-top:16px"><label>Voix anglaise<select name="voiceURI" id="voice-select"></select></label><label>Vitesse<select name="voiceRate">${[.7,.8,.9,1,1.1,1.2,1.3].map(n=>`<option value="${n}" ${voiceRate(s.voiceRate)===n?'selected':''}>${n.toFixed(1)}×</option>`).join('')}</select></label></div><button type="button" class="btn secondary full" style="margin-top:12px" data-action="preview-voice">Écouter la voix</button><p class="card-sub" id="voice-status" style="margin-top:8px"></p><hr class="soft"><button type="button" class="btn secondary full" data-action="open-transfer">Import et sauvegarde JSON</button><div class="card-sub">Version 1.1 · Stockage local IndexedDB · Aucun compte ni synchronisation des données personnelles.</div>
     <div class="info-note"><strong>Important :</strong> les données de cette version restent dans le navigateur. Exporte régulièrement une sauvegarde JSON.</div>
     </div><div class="modal-foot"><button type="button" class="btn ghost" data-action="close-modal">Annuler</button><button type="submit" class="btn primary">Enregistrer</button></div></form>`);
 }
@@ -391,6 +477,8 @@ async function handleAction(button) {
   switch(a) {
     case 'launch-draft':{const form=$('#circuit-form');if(!form?.reportValidity())return;const c=structuredClone(state.draftCircuit);if(!c.items.length)throw Error('Ajoute un exercice');const fd=new FormData(form);c.name=String(fd.get('name'));for(const k of ['rounds','restExercise','restRound','preparation'])c[k]=Number(fd.get(k));closeModal();launchWorkout(c,state.exercises,state.settings,()=>render(),copyText,saveHistory);return;}
     case 'launch-circuit':{const c=state.circuits.find(x=>x.id===id);if(c)launchWorkout(c,state.exercises,state.settings,()=>render(),copyText,saveHistory);return;}
+    case 'open-shared':return openShared();
+    case 'confirm-shared':return confirmShared(button);
     case 'open-transfer':return openTransfer();
     case 'backup':return downloadJSON(makeBackup(state),`circuit-training-${now().slice(0,10)}.json`);
     case 'confirm-transfer':return confirmTransfer(button);
@@ -440,6 +528,7 @@ function attachEvents() {
     if(state.draftCircuit && input.closest('#circuit-form')) updateDraftFromElement(input);
   });
   document.addEventListener('change',event=>{
+    if(event.target.closest('#shared-list')){updateSharedPreview();return;}
     if(event.target.id==='transfer-file'){previewTransfer(event.target.files[0]);return;}
     if(event.target.closest('#generator-form'))updateGeneratorCount();
     if(state.draftCircuit && event.target.closest('#circuit-form')) updateDraftFromElement(event.target);
@@ -455,6 +544,7 @@ function attachEvents() {
     }catch(error){console.error(error);toast(error.message||'Erreur lors de l’enregistrement',true);}
     finally {if(submit?.isConnected)submit.disabled=false;}
   });
+  modal.addEventListener('cancel',event=>{if(sharedImporting)event.preventDefault();});
   modal.addEventListener('close',()=>{if($('#settings-form'))globalThis.speechSynthesis?.cancel();state.draftEx=null;state.draftCircuit=null;state.pickerOpen=false;state.pickerSearch='';});
 }
 async function start() {
@@ -463,6 +553,8 @@ async function start() {
   try {
     await openDB();
     await loadState();render();
+    void refreshShared();
+    document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-sharedLastCheck>30000&&!sharedImporting)void refreshShared();});
     if('serviceWorker' in navigator && location.protocol!=='file:') {
       navigator.serviceWorker.register('./sw.js').catch(error=>console.info('Mode hors ligne indisponible :',error));
     }

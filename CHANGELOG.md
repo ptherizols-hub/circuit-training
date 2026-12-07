@@ -48,3 +48,10 @@ Générateur flexible, bornes personnalisables, contraintes genoux et lombaires,
 - Import simple sans ID possible et import enrichi ; conservation des champs dans les sauvegardes.
 - Cache PWA versionné. Aucun nouvel exercice ni modification du générateur.
 - Illustrations initiales non fournies. Validation interactive à effectuer.
+
+## V1.1 — Bibliothèque partagée
+- Catalogue public JSON distinct de la base locale, lecture réseau au démarrage et à la demande.
+- Aperçu des fiches et des circuits, sélection et import local atomique sans écrasement.
+- Identifiants permanents, dépendances incluses, doublons par identifiant ou nom ignorés.
+- Cache PWA versionné, catalogue exclu du cache ; aucune migration IndexedDB.
+- 14 nouveaux tests de logique (réseau simulé) ; tests interactifs Chrome et iPhone restant à faire.

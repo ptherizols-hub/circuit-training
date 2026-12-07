@@ -1,0 +1,25 @@
+import test from 'node:test';
+import {validateCatalog,availableCatalog,planSharedImport,fetchCatalog} from '../shared-library.js';
+
+const ex={id:'shared-ex1',name:'Test movement',mode:'reps',value:10,description:'Optional description'};
+const ex2={id:'shared-ex2',name:'Second movement',mode:'time',value:30};
+const c={id:'shared-c1',name:'Shared test circuit',rounds:2,restExercise:10,restRound:30,preparation:5,items:[{id:'i1',exerciseId:ex.id,mode:'reps',value:10},{id:'i2',exerciseId:ex2.id,mode:'time',value:30}]};
+const raw={version:1,type:'shared-library',exercises:[ex,ex2],circuits:[c]};
+const empty={exercises:[],circuits:[]};
+const check=(condition,message='Assertion failed')=>{if(!condition)throw Error(message);};
+const rejects=fn=>{let failed=false;try{fn();}catch{failed=true;}check(failed,'Expected rejection');};
+const select=(exercises=[],circuits=[])=>({exercises,circuits});
+test('optional profiles are accepted',()=>check(validateCatalog(raw).exercises.length===2));
+test('exercise-only import',()=>{const p=planSharedImport(validateCatalog(raw),empty,select([ex.id]));check(p.exercises.length===1&&p.circuits.length===0&&p.exercises[0].description===ex.description);});
+test('circuit-only selection includes all missing dependencies',()=>{const p=planSharedImport(validateCatalog(raw),empty,select([],[c.id]));check(p.exercises.length===2&&p.circuits.length===1);});
+test('existing stable IDs keep local changes',()=>{const p=planSharedImport(validateCatalog(raw),{exercises:[{...ex,name:'My version'}],circuits:[]},select([],[c.id]));check(p.exercises.length===1&&p.circuits[0].items[0].exerciseId===ex.id);});
+test('same-name local exercise with different ID is reused',()=>{const p=planSharedImport(validateCatalog(raw),{exercises:[{...ex,id:'local-id',name:'TEST MOVEMENT'}],circuits:[]},select([],[c.id]));check(p.exercises.length===1&&p.circuits[0].items[0].exerciseId==='local-id');});
+test('repeated import offers no duplicate',()=>{const state={exercises:[ex,ex2],circuits:[c]},cat=validateCatalog(raw),a=availableCatalog(cat,state),p=planSharedImport(cat,state,select([ex.id],[c.id]));check(a.exercises.length+a.circuits.length+p.exercises.length+p.circuits.length===0);});
+test('same-name circuit is not duplicated',()=>check(availableCatalog(validateCatalog(raw),{exercises:[],circuits:[{...c,id:'local-c'}]}).circuits.length===0));
+test('no backup or settings imported',()=>{const p=planSharedImport(validateCatalog(raw),empty,select([],[c.id]));check(!p.restore&&p.sessions.length===0&&p.settings===null);rejects(()=>validateCatalog({...raw,type:'backup'}));});
+test('missing permanent ID rejected',()=>rejects(()=>validateCatalog({...raw,exercises:[{...ex,id:undefined}]})));
+test('duplicate IDs rejected',()=>rejects(()=>validateCatalog({...raw,exercises:[ex,ex]})));
+test('broken exercise reference rejected',()=>rejects(()=>validateCatalog({...raw,circuits:[{...c,items:[{...c.items[0],exerciseId:'absent'}]}]})));
+test('unexpected properties cannot enter local records',()=>{const cat=validateCatalog({...raw,exercises:[{...ex,updatedAt:{},arbitrary:true},ex2],circuits:[{...c,generatedCriteria:{minutes:'<img onerror=alert(1)>'}}]});check(!('arbitrary' in cat.exercises[0])&&!('updatedAt' in cat.exercises[0])&&!('generatedCriteria' in cat.circuits[0]));});
+test('network request is read-only and bypasses cache',async()=>{const cat=await fetchCatalog(async(url,opts)=>{check(url==='./shared/catalog.json'&&opts.credentials==='omit'&&opts.cache==='no-store'&&!opts.body);return {ok:true,headers:{get:()=>null},text:async()=>JSON.stringify(raw)};});check(cat.circuits.length===1);});
+test('failed network request is reported',async()=>{let failed=false;try{await fetchCatalog(async()=>({ok:false,status:404}));}catch{failed=true;}check(failed);});
