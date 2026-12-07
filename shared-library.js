@@ -7,12 +7,16 @@ function rows(value,label){
   if(!Array.isArray(value)||value.length>1000||value.some(x=>!x||!stable(x.id))||new Set(value.map(x=>x.id)).size!==value.length)throw Error('Catalogue invalide : '+label);
   return value;
 }
+// Only fields supported by this version are accepted from the public feed.
+const pick=(row,fields)=>Object.fromEntries(fields.filter(k=>Object.hasOwn(row,k)).map(k=>[k,row[k]]));
+const exFields=['id','name','categories','equipment','mode','value','difficulty','wrist','knee','back','minValue','maxValue','instructions','description','startPosition','execution','precautions','counting','illustration'];
+const circuitFields=['id','name','rounds','preparation','restExercise','restRound'];
 export function validateCatalog(raw){
   if(!raw||raw.version!==1||raw.type!=='shared-library')throw Error('Format du catalogue non pris en charge');
-  const exercises=rows(raw.exercises,'exercices').map(exercise);
+  const exercises=rows(raw.exercises,'exercices').map(e=>exercise(pick(e,exFields)));
   if(new Set(exercises.map(key)).size!==exercises.length)throw Error('Noms d’exercices en double dans le catalogue');
   const ids=new Set(exercises.map(e=>e.id));
-  const circuits=rows(raw.circuits,'circuits').map(c=>circuit(c,ids));
+  const circuits=rows(raw.circuits,'circuits').map(c=>circuit({...pick(c,circuitFields),items:Array.isArray(c.items)?c.items.map(i=>i&&typeof i==='object'?pick(i,['id','exerciseId','mode','value']):i):c.items},ids));
   if(new Set(circuits.map(key)).size!==circuits.length)throw Error('Noms de circuits en double dans le catalogue');
   return {exercises,circuits};
 }
