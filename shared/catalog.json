@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "type": "shared-library",
+  "exercises": [
+    {
+      "id": "ex-dead-bug",
+      "name": "Dead Bug",
+      "categories": [
+        "core",
+        "running"
+      ],
+      "equipment": "bodyweight",
+      "mode": "reps",
+      "value": 12,
+      "difficulty": 1,
+      "wrist": "low",
+      "instructions": "Alterner bras et jambe opposés, bas du dos stable.",
+      "favorite": false,
+      "archived": false,
+      "illustration": null,
+      "createdAt": "2026-12-03T00:00:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "shared-ex-demo-heel-taps",
+      "name": "Heel Taps (supine)",
+      "mode": "reps",
+      "value": 12,
+      "categories": [
+        "core"
+      ],
+      "equipment": "bodyweight",
+      "difficulty": 1,
+      "wrist": "low",
+      "knee": "low",
+      "back": "unknown",
+      "description": "Exercice de contrôle du tronc en position allongée.",
+      "startPosition": "Sur le dos, hanches et genoux fléchis à 90°, bras le long du corps.",
+      "execution": "Abaisser un talon vers le sol puis revenir, en alternant les côtés.",
+      "precautions": "Garder le bassin stable, limiter l’amplitude si le dos se creuse et arrêter en cas de douleur.",
+      "counting": "12 répétitions au total, 6 par côté."
+    }
+  ],
+  "circuits": [
+    {
+      "id": "shared-c-demo-core",
+      "name": "Core — exemple bibliothèque partagée",
+      "rounds": 2,
+      "restExercise": 10,
+      "restRound": 30,
+      "preparation": 5,
+      "items": [
+        {
+          "id": "shared-ci-demo-1",
+          "exerciseId": "ex-dead-bug",
+          "mode": "reps",
+          "value": 12
+        },
+        {
+          "id": "shared-ci-demo-2",
+          "exerciseId": "shared-ex-demo-heel-taps",
+          "mode": "reps",
+          "value": 12
+        }
+      ]
+    }
+  ]
+}
