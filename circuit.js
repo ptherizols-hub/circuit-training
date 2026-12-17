@@ -1,3 +1,4 @@
+import {guided,section,pace} from './bloc.js';
 /** Calcul purement estimatif : 3 s/répétition + temps chronométrés et transitions. */
 export function estimateSeconds(circuit) {
   const items = Array.isArray(circuit?.items) ? circuit.items : [];
@@ -6,7 +7,7 @@ export function estimateSeconds(circuit) {
   const preparation = clampInt(circuit.preparation, 0, 3600, 5);
   const restExercise = clampInt(circuit.restExercise, 0, 3600, 10);
   const restRound = clampInt(circuit.restRound, 0, 3600, 60);
-  const work = items.reduce((sum, item) => sum + clampInt(item.value, 1, 10000, 1) * (item.mode === 'time' ? 1 : 3), 0);
+  const warmup=guided(circuit); const work = items.reduce((sum, item) => sum + clampInt(item.value, 1, 10000, 1) * (item.mode === 'time' ? 1 : warmup?pace(item.exerciseId):3), 0);
   return preparation + work * rounds + (items.length - 1) * rounds * Math.max(preparation, restExercise)
     + (rounds - 1) * Math.max(preparation, restRound);
 }
@@ -23,7 +24,11 @@ export function formatDuration(seconds) {
 export function formatCircuit(circuit, exercises) {
   const exById = new Map(exercises.map(x => [x.id, x]));
   const lines = [`${circuit.rounds} ${circuit.rounds === 1 ? 'round' : 'rounds'}`];
+  let last='';
   for (const item of circuit.items) {
+    const title=guided(circuit)&&section(item.exerciseId);
+    if(title&&last!==title)lines.push(title);
+    last=title;
     const name = exById.get(item.exerciseId)?.name || 'Unknown exercise';
     lines.push(item.mode === 'time' ? `${item.value}s ${name}` : `${item.value} ${name}`);
   }

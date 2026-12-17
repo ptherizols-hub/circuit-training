@@ -1,3 +1,4 @@
+import {guided,section,guide} from './bloc.js';
 import {PROFILE_FIELDS,showProfile,profileHTML} from './profiles.js';
 import {fetchCatalog,availableCatalog,planSharedImport} from './shared-library.js';
 import { DEFAULT_CRITERIA, eligibleExercises, generateCircuit, bounds } from './generator.js';
@@ -120,7 +121,7 @@ function showSharedList(root,catalog){
   const nameById=id=>catalog.exercises.find(e=>e.id===id)?.name||id;
   const exerciseCards=n.exercises.map(e=>`<div class="info-note">${check(e,'exercises')}<p class="card-sub">${escapeHTML(formatValue(e.mode,e.value))} · ${escapeHTML(equipmentLabel(e.equipment))}</p><details><summary>Voir la fiche</summary>${profileHTML(e)}</details></div>`).join('');
   const circuitCards=n.circuits.map(c=>`<div class="info-note">${check(c,'circuits')}<p class="card-sub">${c.rounds} tour(s) · ${escapeHTML(formatDuration(estimateSeconds(c)))}</p><details><summary>Voir le circuit</summary><p>${c.items.map(i=>`${escapeHTML(nameById(i.exerciseId))} · ${escapeHTML(formatValue(i.mode,i.value))}`).join('<br>')}</p></details></div>`).join('');
-  root.innerHTML=exerciseCards||circuitCards?`<p>Choisis les éléments à ajouter à ta bibliothèque locale.</p><div id="shared-list">${exerciseCards?`<h3>Exercices</h3>${exerciseCards}`:''}${circuitCards?`<h3>Circuits</h3>${circuitCards}`:''}</div><div id="shared-preview" aria-live="polite"></div><button id="shared-confirm" class="btn primary full" data-action="confirm-shared">Importer la sélection</button>`:'<p>Aucune nouveauté. Tous les éléments du catalogue sont déjà présents.</p>';
+  root.innerHTML=exerciseCards||circuitCards?`${n.circuits.some(c=>c.id==='shared-bloc-warmup')?'<button class="btn primary full" data-action="import-bloc">Importer uniquement l’échauffement escalade</button>':''}<p>Choisis les éléments à ajouter à ta bibliothèque locale.</p><div id="shared-list">${exerciseCards?`<h3>Exercices</h3>${exerciseCards}`:''}${circuitCards?`<h3>Circuits</h3>${circuitCards}`:''}</div><div id="shared-preview" aria-live="polite"></div><button id="shared-confirm" class="btn primary full" data-action="confirm-shared">Importer la sélection</button>`:'<p>Aucune nouveauté. Tous les éléments du catalogue sont déjà présents.</p>';
   updateSharedPreview();
 }
 
@@ -158,7 +159,7 @@ async function confirmShared(button){
 function renderHome() {
   const favs = orderedCircuits(state.circuits).filter(c => c.favorite).slice(0,3);
   view.innerHTML = `
-    <section class="hero"><div class="eyebrow">TON ESPACE D'ENTRAÎNEMENT · V1.1</div>
+    <section class="hero"><div class="eyebrow">TON ESPACE D'ENTRAÎNEMENT · V1.2</div>
       <h1>Construis.<br><em>Progresse.</em></h1>
       <p>Compose des circuits à ton rythme, avec les exercices que tu connais.</p>
       <button class="btn primary" data-action="new-circuit">${glyph('plus')} Créer un circuit ${glyph('arrow')}</button>
@@ -175,7 +176,7 @@ function renderHome() {
     <div class="section-heading"><h2>Mes favoris</h2><button class="text-button" data-action="show-circuits">Voir les circuits →</button></div>
     <div class="card-list">${favs.length ? favs.map(c => circuitCard(c, true)).join('') : `<div class="empty compact"><p>Ajoute un circuit à tes favoris pour le retrouver ici.</p><button class="btn secondary tiny" data-action="show-circuits">Voir mes circuits</button></div>`}</div>
     <div class="section-heading"><h2>Dernière séance</h2></div>${state.sessions.length?historyCard(sortedSessions()[0]):'<p class="card-sub">Aucune séance enregistrée.</p>'}
-    <div class="info-note"><strong>Version 1.1.</strong> Tu peux gérer tes exercices et tes circuits. Le moteur de séance est disponible. Générateur disponible. Historique et sauvegardes disponibles.</div>`;
+    <div class="info-note"><strong>Version 1.2.</strong> Tu peux gérer tes exercices et tes circuits. Le moteur de séance est disponible. Générateur disponible. Historique et sauvegardes disponibles.</div>`;
 }
 function renderExercises() {
   const categories = [{id:'all',label:'Tous'}, {id:'favorites',label:'Favoris'}, ...CATEGORIES, {id:'archived',label:'Archivés'}];
@@ -226,7 +227,7 @@ function circuitCard(c, compact=false) {
   return `<article class="circuit-card"><div class="card-upper"><div><h3>${escapeHTML(c.name)}</h3><div class="pill-row"><span class="pill green">${c.rounds} tour${c.rounds>1?'s':''}</span><span class="pill">${c.items.length} exercice${c.items.length>1?'s':''}</span></div></div>
     ${iconButton('toggle-circuit-fav',c.id,c.favorite?'Retirer des favoris':'Ajouter aux favoris','heart',c.favorite?'green':'')}</div>
     <div class="circuit-strip">${exercises.slice(0,compact?3:6).map(name=>`<span class="exercise-mini">${escapeHTML(name)}</span>`).join('')}${exercises.length>(compact?3:6)?`<span class="exercise-mini">+${exercises.length-(compact?3:6)}</span>`:''}</div>
-    <div class="card-footer"><div><strong>${formatDuration(estimateSeconds(c))}</strong><span class="subline">Temps estimé · 3 s/rép.</span></div><div class="card-actions"><button class="btn primary tiny" data-action="launch-circuit" data-id="${escapeHTML(c.id)}">Lancer</button>${iconButton('copy-circuit',c.id,'Copier le texte','copy')}${!compact?iconButton('duplicate-circuit',c.id,'Dupliquer','layers'):''}${iconButton('edit-circuit',c.id,'Modifier','edit')}${!compact?iconButton('delete-circuit',c.id,'Supprimer','trash','danger'):''}</div></div></article>`;
+    <div class="card-footer"><div><strong>${formatDuration(estimateSeconds(c))}</strong><span class="subline">Temps estimé · ${guided(c)?'rythme progressif':'3 s/rép.'}</span></div><div class="card-actions"><button class="btn primary tiny" data-action="launch-circuit" data-id="${escapeHTML(c.id)}">Lancer</button>${iconButton('copy-circuit',c.id,'Copier le texte','copy')}${!compact?iconButton('duplicate-circuit',c.id,'Dupliquer','layers'):''}${iconButton('edit-circuit',c.id,'Modifier','edit')}${!compact?iconButton('delete-circuit',c.id,'Supprimer','trash','danger'):''}</div></div></article>`;
 }
 function sortedSessions(){return [...state.sessions].sort((a,b)=>b.date.localeCompare(a.date));}
 function historyCard(s){return `<article class="circuit-card"><div class="card-upper"><div><h3>${escapeHTML(s.circuit.name)}</h3><p class="card-sub">${escapeHTML(new Date(s.date).toLocaleString('fr-FR'))}</p></div><span class="pill ${s.complete?'green':'blue'}">${s.complete?'Terminée':'Interrompue'}</span></div><p>${s.rounds} tour(s) complet(s) · ${s.performed.length} exercices validés · ${formatDuration(s.duration)}</p><div class="card-actions"><button class="btn primary tiny" data-action="history-detail" data-id="${escapeHTML(s.id)}">Détails</button><button class="btn secondary tiny" data-action="history-copy" data-id="${escapeHTML(s.id)}" ${s.text?'':'disabled'}>Copier</button><button class="btn secondary tiny" data-action="history-launch" data-id="${escapeHTML(s.id)}">Relancer</button></div></article>`;}
@@ -351,7 +352,7 @@ function renderCircuitEditor() {
         <button type="button" class="btn secondary full" data-action="toggle-picker">${glyph('plus')} Ajouter un exercice</button>
         <div id="exercise-picker">${state.pickerOpen?renderPicker():''}</div>
         <div class="editor-summary"><span>Durée estimée</span><strong id="estimated-time">${formatDuration(estimateSeconds(c))}</strong></div>
-        <p class="field-hint">${c.generatedCriteria?'La cible est indicative : vérifie la durée estimée ci-dessus. ':''}Estimation : 3 s par répétition ; préparation incluse dans les transitions, sans repos final.</p>
+        <p class="field-hint">${c.generatedCriteria?'La cible est indicative : vérifie la durée estimée ci-dessus. ':''}${guided(c)?'Estimation selon le rythme de chaque section,':'Estimation à 3 s par répétition,'} préparation incluse dans les transitions, sans repos final.</p>
       </div>
     </div><div class="modal-foot"><button type="button" class="btn ghost" data-action="close-modal">Annuler</button><button type="button" class="btn secondary" data-action="launch-draft">Lancer sans enregistrer</button><button type="submit" class="btn primary">${glyph('check')} Enregistrer</button></div></form>`;
   if (modal.open) modalContent.innerHTML=html; else openModal(html);
@@ -360,8 +361,9 @@ function renderCircuitItems(c) {
   if(!c.items.length) return `<div class="empty compact"><p>Ajoute au moins un exercice pour construire ton circuit.</p></div>`;
   return c.items.map((item,index)=> {
     const ex=byId(item.exerciseId);
-    const name=ex?.name || 'Exercice introuvable';
-    return `<div class="editor-item" data-item-id="${escapeHTML(item.id)}">
+    const name=(ex&&guided(c)?guide(ex).name:ex?.name) || 'Exercice introuvable';
+    const title=guided(c)&&section(item.exerciseId);
+    return `${title&&title!==section(c.items[index-1]?.exerciseId)?'<h3>'+title+'</h3>':''}<div class="editor-item"  data-item-id="${escapeHTML(item.id)}">
       <div class="editor-item-top"><span class="pill green">${index+1}</span><span class="editor-item-name">${ex?`<button type="button" class="profile-link" data-action="exercise-profile" data-id="${escapeHTML(ex.id)}">${escapeHTML(name)} ⓘ</button>`:escapeHTML(name)}${ex?.archived?' <span class="pill blue">Archivé</span>':''}</span>
         <div class="editor-controls">${c.generatedCriteria?`<button type="button" data-action="replace-generated" data-id="${escapeHTML(item.id)}" title="Remplacer" aria-label="Remplacer ${escapeHTML(name)}">↻</button>`:""}<button type="button" data-action="move-item-up" data-id="${escapeHTML(item.id)}" title="Monter" aria-label="Monter ${escapeHTML(name)}" ${index===0?'disabled':''}>↑</button><button type="button" data-action="move-item-down" data-id="${escapeHTML(item.id)}" title="Descendre" aria-label="Descendre ${escapeHTML(name)}" ${index===c.items.length-1?'disabled':''}>↓</button><button type="button" data-action="remove-item" data-id="${escapeHTML(item.id)}" title="Retirer" aria-label="Retirer ${escapeHTML(name)}">×</button></div>
       </div><div class="editor-item-bottom"><div class="field"><label for="item-${escapeHTML(item.id)}">${item.mode==='time'?'Secondes':'Répétitions'}</label><input id="item-${escapeHTML(item.id)}" data-item-value="${escapeHTML(item.id)}" type="number" min="1" max="10000" step="1" required value="${item.value}"></div><span>Valeur propre à ce circuit</span></div>
@@ -453,7 +455,7 @@ function openSettings() {
   const s=state.settings;
   openModal(`${modalHeader('PRÉFÉRENCES','Réglages')}<form id="settings-form"><div class="modal-body"><p class="card-sub" style="margin-bottom:19px">Valeurs proposées pour la création d’un nouveau circuit. Les circuits déjà enregistrés ne changent pas.</p>
     <div class="form-grid">${formField('Tours par défaut','rounds',s.rounds,'type="number" min="1" max="100" required')}${formField('Repos entre exercices (s)','restExercise',s.restExercise,'type="number" min="0" max="3600" required')}${formField('Repos entre tours (s)','restRound',s.restRound,'type="number" min="0" max="3600" required')}${formField('Préparation (s)','preparation',s.preparation,'type="number" min="0" max="3600" required')}</div>
-    <hr class="soft"><label class="checkbox-pill"><input type="checkbox" name="voice" ${s.voice!==false?'checked':''}> Annonces vocales (anglais)</label><label class="checkbox-pill"><input type="checkbox" name="sound" ${s.sound!==false?'checked':''}> Signaux sonores</label><div class="form-grid" style="margin-top:16px"><label>Voix anglaise<select name="voiceURI" id="voice-select"></select></label><label>Vitesse<select name="voiceRate">${[.7,.8,.9,1,1.1,1.2,1.3].map(n=>`<option value="${n}" ${voiceRate(s.voiceRate)===n?'selected':''}>${n.toFixed(1)}×</option>`).join('')}</select></label></div><button type="button" class="btn secondary full" style="margin-top:12px" data-action="preview-voice">Écouter la voix</button><p class="card-sub" id="voice-status" style="margin-top:8px"></p><hr class="soft"><button type="button" class="btn secondary full" data-action="open-transfer">Import et sauvegarde JSON</button><div class="card-sub">Version 1.1 · Stockage local IndexedDB · Aucun compte ni synchronisation des données personnelles.</div>
+    <hr class="soft"><label class="checkbox-pill"><input type="checkbox" name="voice" ${s.voice!==false?'checked':''}> Annonces vocales</label><label class="checkbox-pill"><input type="checkbox" name="sound" ${s.sound!==false?'checked':''}> Signaux sonores</label><div class="form-grid" style="margin-top:16px"><label>Voix anglaise<select name="voiceURI" id="voice-select"></select></label><label>Vitesse<select name="voiceRate">${[.7,.8,.9,1,1.1,1.2,1.3].map(n=>`<option value="${n}" ${voiceRate(s.voiceRate)===n?'selected':''}>${n.toFixed(1)}×</option>`).join('')}</select></label></div><button type="button" class="btn secondary full" style="margin-top:12px" data-action="preview-voice">Écouter la voix</button><p class="card-sub" id="voice-status" style="margin-top:8px"></p><hr class="soft"><button type="button" class="btn secondary full" data-action="open-transfer">Import et sauvegarde JSON</button><div class="card-sub">Version 1.2 · Stockage local IndexedDB · Aucun compte ni synchronisation des données personnelles.</div>
     <div class="info-note"><strong>Important :</strong> les données de cette version restent dans le navigateur. Exporte régulièrement une sauvegarde JSON.</div>
     </div><div class="modal-foot"><button type="button" class="btn ghost" data-action="close-modal">Annuler</button><button type="submit" class="btn primary">Enregistrer</button></div></form>`);
 }
@@ -478,6 +480,10 @@ async function handleAction(button) {
     case 'launch-draft':{const form=$('#circuit-form');if(!form?.reportValidity())return;const c=structuredClone(state.draftCircuit);if(!c.items.length)throw Error('Ajoute un exercice');const fd=new FormData(form);c.name=String(fd.get('name'));for(const k of ['rounds','restExercise','restRound','preparation'])c[k]=Number(fd.get(k));closeModal();launchWorkout(c,state.exercises,state.settings,()=>render(),copyText,saveHistory);return;}
     case 'launch-circuit':{const c=state.circuits.find(x=>x.id===id);if(c)launchWorkout(c,state.exercises,state.settings,()=>render(),copyText,saveHistory);return;}
     case 'open-shared':return openShared();
+    case 'import-bloc':
+      for(const field of modalContent.querySelectorAll('#shared-list input'))field.checked=field.dataset.kind==='circuits'&&field.value==='shared-bloc-warmup';
+      updateSharedPreview();
+      return confirmShared(button);
     case 'confirm-shared':return confirmShared(button);
     case 'open-transfer':return openTransfer();
     case 'backup':return downloadJSON(makeBackup(state),`circuit-training-${now().slice(0,10)}.json`);

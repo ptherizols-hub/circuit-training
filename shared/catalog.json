@@ -39,6 +39,475 @@
       "execution": "Abaisser un talon vers le sol puis revenir, en alternant les côtés.",
       "precautions": "Garder le bassin stable, limiter l’amplitude si le dos se creuse et arrêter en cas de douleur.",
       "counting": "12 répétitions au total, 6 par côté."
+    },
+    {
+      "id": "shared-bloc-01",
+      "name": "Grands cercles avec les bras",
+      "mode": "reps",
+      "value": 20,
+      "categories": [
+        "climbing",
+        "mobility"
+      ],
+      "equipment": "bodyweight",
+      "difficulty": 1,
+      "wrist": "low",
+      "knee": "low",
+      "back": "low",
+      "description": "épaules · bilatéral · 1 série",
+      "startPosition": "Matériel — aucun",
+      "execution": "debout, bras tendus, effectuer de grands cercles simultanément avec les deux bras. Augmenter progressivement l'amplitude.",
+      "counting": "10 vers l'avant et 10 vers l'arrière.",
+      "precautions": "Sans douleur, sans supination contre résistance. Ne pas forcer ni aller à l’échec.",
+      "instructions": "10 vers l'avant et 10 vers l'arrière."
+    },
+    {
+      "id": "shared-bloc-02",
+      "name": "Balancements horizontaux des bras",
+      "mode": "reps",
+      "value": 20,
+      "categories": [
+        "climbing",
+        "mobility"
+      ],
+      "equipment": "bodyweight",
+      "difficulty": 1,
+      "wrist": "low",
+      "knee": "low",
+      "back": "low",
+      "description": "épaules, pectoraux et omoplates · bilatéral · 1 série",
+      "startPosition": "Matériel — aucun",
+      "execution": "bras à hauteur des épaules, ouvrir les bras horizontalement puis les croiser devant la poitrine. Alterner le bras qui passe au-dessus.",
+      "counting": "20.",
+      "precautions": "Sans douleur, sans supination contre résistance. Ne pas forcer ni aller à l’échec.",
+      "instructions": "20."
+    },
+    {
+      "id": "shared-bloc-03",
+      "name": "Rotations du tronc",
+      "mode": "reps",
+      "value": 20,
+      "categories": [
+        "climbing",
+        "mobility"
+      ],
+      "equipment": "bodyweight",
+      "difficulty": 1,
+      "wrist": "low",
+      "knee": "low",
+      "back": "moderate",
+      "description": "colonne thoracique et tronc · alterné · 1 série",
+      "startPosition": "Matériel — aucun",
+      "execution": "debout, pieds fixes, effectuer des rotations contrôlées du haut du corps vers la droite puis vers la gauche.",
+      "counting": "10 par côté.",
+      "precautions": "Sans douleur, sans supination contre résistance. Ne pas forcer ni aller à l’échec.",
+      "instructions": "10 par côté."
+    },
+    {
+      "id": "shared-bloc-04",
+      "name": "Rotations du bassin",
+      "mode": "reps",
+      "value": 20,
+      "categories": [
+        "climbing",
+        "mobility"
+      ],
+      "equipment": "bodyweight",
+      "difficulty": 1,
+      "wrist": "low",
+      "knee": "low",
+      "back": "moderate",
+      "description": "bassin et hanches · bilatéral · 1 série",
+      "startPosition": "Matériel — aucun",
+      "execution": "debout, mains sur les hanches, dessiner des cercles avec le bassin.",
+      "counting": "10 dans chaque sens.",
+      "precautions": "Sans douleur, sans supination contre résistance. Ne pas forcer ni aller à l’échec.",
+      "instructions": "10 dans chaque sens."
+    },
+    {
+      "id": "shared-bloc-05",
+      "name": "Rotations des genoux",
+      "mode": "reps",
+      "value": 20,
+      "categories": [
+        "climbing",
+        "mobility"
+      ],
+      "equipment": "bodyweight",
+      "difficulty": 1,
+      "wrist": "low",
+      "knee": "moderate",
+      "back": "low",
+      "description": "genoux · bilatéral · 1 série",
+      "startPosition": "Matériel — aucun",
+      "execution": "pieds rapprochés, genoux légèrement fléchis, mains posées sur les genoux. Effectuer de petits cercles contrôlés sans appuyer fortement ni forcer les amplitudes.",
+      "counting": "10 dans chaque sens.",
+      "precautions": "Sans douleur, sans supination contre résistance. Ne pas forcer ni aller à l’échec.",
+      "instructions": "10 dans chaque sens."
+    },
+    {
+      "id": "shared-bloc-06",
+      "name": "Balancements avant-arrière des jambes",
+      "mode": "reps",
+      "value": 20,
+      "categories": [
+        "climbing",
+        "mobility"
+      ],
+      "equipment": "bodyweight",
+      "difficulty": 1,
+      "wrist": "low",
+      "knee": "moderate",
+      "back": "low",
+      "description": "hanches, fléchisseurs de hanche et ischio-jambiers · unilatéral · 1 série",
+      "startPosition": "Matériel — aucun",
+      "execution": "debout, éventuellement avec une main en appui sur un support, balancer une jambe vers l'avant puis vers l'arrière. Augmenter progressivement l'amplitude. Répéter avec l'autre jambe.",
+      "counting": "10 par jambe. Un aller-retour compte pour une répétition.",
+      "precautions": "Sans douleur, sans supination contre résistance. Ne pas forcer ni aller à l’échec.",
+      "instructions": "10 par jambe. Un aller-retour compte pour une répétition."
+    },
+    {
+      "id": "shared-bloc-07",
+      "name": "Rotations des chevilles",
+      "mode": "reps",
+      "value": 40,
+      "categories": [
+        "climbing",
+        "mobility"
+      ],
+      "equipment": "bodyweight",
+      "difficulty": 1,
+      "wrist": "low",
+      "knee": "moderate",
+      "back": "low",
+      "description": "chevilles · unilatéral et bidirectionnel · 1 série",
+      "startPosition": "Matériel — aucun",
+      "execution": "soulever légèrement un pied puis effectuer des cercles avec la cheville dans les deux sens. Répéter de l'autre côté.",
+      "counting": "10 dans chaque sens et pour chaque pied.",
+      "precautions": "Sans douleur, sans supination contre résistance. Ne pas forcer ni aller à l’échec.",
+      "instructions": "10 dans chaque sens et pour chaque pied."
+    },
+    {
+      "id": "shared-bloc-08",
+      "name": "Rotations externes des épaules avec élastique",
+      "mode": "reps",
+      "value": 15,
+      "categories": [
+        "climbing"
+      ],
+      "equipment": "band",
+      "difficulty": 1,
+      "wrist": "moderate",
+      "knee": "low",
+      "back": "low",
+      "description": "coiffe des rotateurs, infra-épineux et petit rond · bilatéral · 1 série",
+      "startPosition": "Matériel — bande de résistance plate légère",
+      "execution": "debout, coudes fléchis à 90° et maintenus contre les côtes. Tenir la bande entre les mains. Écarter les mains en effectuant une rotation externe des épaules, sans déplacer les coudes. Revenir lentement.",
+      "counting": "15.",
+      "precautions": "Effort 3 à 4/10, résistance adaptée à l’amplitude. Sans douleur, sans supination contre résistance. Ne pas forcer ni aller à l’échec.",
+      "instructions": "15."
+    },
+    {
+      "id": "ex-band-pullapart",
+      "name": "Écarté horizontal avec élastique (pull-apart)",
+      "mode": "reps",
+      "value": 15,
+      "categories": [
+        "climbing"
+      ],
+      "equipment": "band",
+      "difficulty": 1,
+      "wrist": "moderate",
+      "knee": "low",
+      "back": "low",
+      "description": "deltoïdes postérieurs, rhomboïdes et trapèzes moyens · bilatéral · 1 série",
+      "startPosition": "Matériel — bande de résistance plate ou élastique 5 kg",
+      "execution": "tenir l'élastique devant soi, bras presque tendus à hauteur des épaules. Écarter horizontalement les bras en rapprochant les omoplates, puis revenir lentement.",
+      "counting": "15.",
+      "precautions": "Effort 3 à 4/10, résistance adaptée à l’amplitude. Sans douleur, sans supination contre résistance. Ne pas forcer ni aller à l’échec.",
+      "instructions": "15."
+    },
+    {
+      "id": "shared-bloc-10",
+      "name": "Passages d'élastique au-dessus de la tête",
+      "mode": "reps",
+      "value": 10,
+      "categories": [
+        "climbing"
+      ],
+      "equipment": "band",
+      "difficulty": 1,
+      "wrist": "moderate",
+      "knee": "low",
+      "back": "moderate",
+      "description": "épaules et pectoraux · bilatéral · 1 série",
+      "startPosition": "Matériel — bande de résistance plate",
+      "execution": "saisir l'élastique avec une prise large. Bras tendus, faire passer l'élastique au-dessus de la tête puis derrière soi, dans une amplitude confortable. Revenir à la position initiale sans forcer.",
+      "counting": "10. Un passage aller-retour compte pour une répétition.",
+      "precautions": "Effort 3 à 4/10, résistance adaptée à l’amplitude. Sans douleur, sans supination contre résistance. Ne pas forcer ni aller à l’échec.",
+      "instructions": "10. Un passage aller-retour compte pour une répétition."
+    },
+    {
+      "id": "shared-bloc-11",
+      "name": "Tirage vertical avec élastique sans ancrage",
+      "mode": "reps",
+      "value": 15,
+      "categories": [
+        "climbing"
+      ],
+      "equipment": "band",
+      "difficulty": 1,
+      "wrist": "moderate",
+      "knee": "low",
+      "back": "low",
+      "description": "grand dorsal et muscles stabilisateurs des omoplates · bilatéral · 1 série",
+      "startPosition": "Matériel — élastique 5 kg",
+      "execution": "tenir l'élastique au-dessus de la tête avec les deux mains. Écarter les mains en abaissant les coudes de chaque côté du corps. Revenir lentement en position haute. Garder la boucle libre entre les mains.",
+      "counting": "15.",
+      "precautions": "Effort 3 à 4/10, résistance adaptée à l’amplitude. Sans douleur, sans supination contre résistance. Ne pas forcer ni aller à l’échec.",
+      "instructions": "15."
+    },
+    {
+      "id": "shared-bloc-12",
+      "name": "Flexions des coudes avec élastique",
+      "mode": "reps",
+      "value": 15,
+      "categories": [
+        "climbing"
+      ],
+      "equipment": "band",
+      "difficulty": 1,
+      "wrist": "moderate",
+      "knee": "low",
+      "back": "low",
+      "description": "biceps, brachial et brachioradial · bilatéral · 1 série",
+      "startPosition": "Matériel — élastique 5 ou 15 kg, selon la résistance ressentie",
+      "execution": "placer une extrémité de l'élastique sous les pieds et tenir l'autre avec les mains. Fléchir les coudes en conservant les poignets neutres et les paumes orientées l'une vers l'autre. Redescendre lentement.",
+      "counting": "15.",
+      "precautions": "Effort 3 à 4/10, résistance adaptée à l’amplitude. Sans douleur, sans supination contre résistance. Ne pas forcer ni aller à l’échec.",
+      "instructions": "15."
+    },
+    {
+      "id": "shared-bloc-13",
+      "name": "Développé avec élastique",
+      "mode": "reps",
+      "value": 15,
+      "categories": [
+        "climbing"
+      ],
+      "equipment": "band",
+      "difficulty": 1,
+      "wrist": "moderate",
+      "knee": "low",
+      "back": "low",
+      "description": "pectoraux, triceps et dentelé antérieur · bilatéral · 1 série",
+      "startPosition": "Matériel — élastique 5 ou 15 kg, selon la résistance ressentie",
+      "execution": "placer l'élastique derrière le haut du dos et le saisir directement avec les mains. Pousser les mains horizontalement devant soi en tendant les bras, puis revenir lentement.",
+      "counting": "15.",
+      "precautions": "Effort 3 à 4/10, résistance adaptée à l’amplitude. Sans douleur, sans supination contre résistance. Ne pas forcer ni aller à l’échec.",
+      "instructions": "15."
+    },
+    {
+      "id": "shared-bloc-14",
+      "name": "Rotations des poignets",
+      "mode": "reps",
+      "value": 20,
+      "categories": [
+        "climbing",
+        "mobility"
+      ],
+      "equipment": "bodyweight",
+      "difficulty": 1,
+      "wrist": "moderate",
+      "knee": "low",
+      "back": "low",
+      "description": "poignets · bilatéral · 1 série",
+      "startPosition": "Matériel — aucun",
+      "execution": "mains relâchées, effectuer de petits cercles simultanément avec les deux poignets. Rester dans une amplitude confortable et indolore.",
+      "counting": "10 dans chaque sens.",
+      "precautions": "Sans douleur, sans supination contre résistance. Ne pas forcer ni aller à l’échec.",
+      "instructions": "10 dans chaque sens."
+    },
+    {
+      "id": "shared-bloc-15",
+      "name": "Glissement des tendons des doigts",
+      "mode": "reps",
+      "value": 10,
+      "categories": [
+        "climbing",
+        "mobility"
+      ],
+      "equipment": "bodyweight",
+      "difficulty": 1,
+      "wrist": "low",
+      "knee": "low",
+      "back": "low",
+      "description": "doigts et tendons fléchisseurs · bilatéral · 1 série",
+      "startPosition": "Matériel — aucun",
+      "execution": "enchaîner les positions main ouverte, doigts en crochet, poing fermé, puis retour à la main ouverte. Réaliser les transitions lentement, sans serrer fortement.",
+      "counting": "10 cycles.",
+      "precautions": "Sans douleur, sans supination contre résistance. Ne pas forcer ni aller à l’échec.",
+      "instructions": "10 cycles."
+    },
+    {
+      "id": "shared-bloc-16",
+      "name": "Extensions des doigts avec élastique",
+      "mode": "reps",
+      "value": 30,
+      "categories": [
+        "climbing"
+      ],
+      "equipment": "band",
+      "difficulty": 1,
+      "wrist": "high",
+      "knee": "low",
+      "back": "low",
+      "description": "extenseurs des doigts et de l'avant-bras · unilatéral · 1 série",
+      "startPosition": "Matériel — élastique extenseur de doigts de résistance moyenne, comportant cinq anneaux pour les doigts",
+      "execution": "placer chaque doigt dans un anneau. Ouvrir et écarter progressivement les doigts contre la résistance, puis revenir lentement.",
+      "counting": "15 par main.",
+      "precautions": "Effort 3 à 4/10, résistance adaptée à l’amplitude. Sans douleur, sans supination contre résistance. Ne pas forcer ni aller à l’échec.",
+      "instructions": "15 par main."
+    },
+    {
+      "id": "shared-bloc-17",
+      "name": "Flexions des doigts avec anneau de compression",
+      "mode": "reps",
+      "value": 30,
+      "categories": [
+        "climbing"
+      ],
+      "equipment": "band",
+      "difficulty": 1,
+      "wrist": "high",
+      "knee": "low",
+      "back": "low",
+      "description": "fléchisseurs des doigts et avant-bras · unilatéral · 1 série",
+      "startPosition": "Matériel — anneau de compression de 25 kg",
+      "execution": "tenir l'anneau dans la paume et effectuer des compressions légères et progressives. Ne pas chercher à comprimer complètement l'anneau. Passer si la résistance est trop forte.",
+      "counting": "15 par main.",
+      "precautions": "Effort 3 à 4/10, résistance adaptée à l’amplitude. Sans douleur, sans supination contre résistance. Ne pas forcer ni aller à l’échec.",
+      "instructions": "15 par main."
+    },
+    {
+      "id": "shared-bloc-18",
+      "name": "Flexions des poignets avec élastique",
+      "mode": "reps",
+      "value": 20,
+      "categories": [
+        "climbing"
+      ],
+      "equipment": "band",
+      "difficulty": 1,
+      "wrist": "high",
+      "knee": "low",
+      "back": "low",
+      "description": "fléchisseurs du poignet · unilatéral · 1 série",
+      "startPosition": "Matériel — bande de résistance plate légère",
+      "execution": "en position assise, placer l'avant-bras en appui sur la cuisse, paume orientée vers le haut. Fléchir légèrement le poignet contre une faible résistance, puis revenir lentement. Maintenir le bas de la bande sous le pied, main au-delà du genou. Orienter la paume avant de tendre la bande.",
+      "counting": "10 par main.",
+      "precautions": "Effort 3 à 4/10, résistance adaptée à l’amplitude. Sans douleur, sans supination contre résistance. Ne pas forcer ni aller à l’échec.",
+      "instructions": "10 par main."
+    },
+    {
+      "id": "shared-bloc-19",
+      "name": "Extensions des poignets avec élastique",
+      "mode": "reps",
+      "value": 20,
+      "categories": [
+        "climbing"
+      ],
+      "equipment": "band",
+      "difficulty": 1,
+      "wrist": "high",
+      "knee": "low",
+      "back": "low",
+      "description": "extenseurs du poignet · unilatéral · 1 série",
+      "startPosition": "Matériel — bande de résistance plate légère",
+      "execution": "en position assise, placer l'avant-bras en appui sur la cuisse, paume orientée vers le bas. Relever doucement la main contre une faible résistance, puis revenir lentement. Maintenir le bas de la bande sous le pied, main au-delà du genou. Orienter la paume avant de tendre la bande.",
+      "counting": "10 par main.",
+      "precautions": "Effort 3 à 4/10, résistance adaptée à l’amplitude. Sans douleur, sans supination contre résistance. Ne pas forcer ni aller à l’échec.",
+      "instructions": "10 par main."
+    },
+    {
+      "id": "shared-bloc-20",
+      "name": "Escalade : blocs très faciles",
+      "mode": "time",
+      "value": 240,
+      "categories": [
+        "climbing"
+      ],
+      "equipment": "bodyweight",
+      "difficulty": 1,
+      "wrist": "high",
+      "knee": "moderate",
+      "back": "moderate",
+      "description": "Corps entier, doigts et appuis · activité chronométrée · 1 série",
+      "startPosition": "Matériel — mur de bloc",
+      "execution": "3 blocs · effort 2 à 3/10. grosses prises, dalle ou mur vertical, mouvements fluides et contrôlés. Privilégier la précision des pieds et une faible sollicitation des doigts.",
+      "counting": "4 minutes.",
+      "precautions": "Sans douleur, sans supination contre résistance. Ne pas forcer ni aller à l’échec.",
+      "instructions": "4 minutes."
+    },
+    {
+      "id": "shared-bloc-21",
+      "name": "Escalade : blocs intermédiaires",
+      "mode": "time",
+      "value": 300,
+      "categories": [
+        "climbing"
+      ],
+      "equipment": "bodyweight",
+      "difficulty": 2,
+      "wrist": "high",
+      "knee": "moderate",
+      "back": "moderate",
+      "description": "Corps entier, doigts et appuis · activité chronométrée · 1 série",
+      "startPosition": "Matériel — mur de bloc",
+      "execution": "2 à 3 blocs · effort 4 à 5/10. augmenter progressivement la difficulté, introduire les dévers légers et diversifier les types de prises. Prévoir des récupérations courtes entre les blocs.",
+      "counting": "5 minutes.",
+      "precautions": "Sans douleur, sans supination contre résistance. Ne pas forcer ni aller à l’échec.",
+      "instructions": "5 minutes."
+    },
+    {
+      "id": "shared-bloc-22",
+      "name": "Escalade : blocs d'activation",
+      "mode": "time",
+      "value": 360,
+      "categories": [
+        "climbing"
+      ],
+      "equipment": "bodyweight",
+      "difficulty": 2,
+      "wrist": "high",
+      "knee": "moderate",
+      "back": "moderate",
+      "description": "Corps entier, doigts et appuis · activité chronométrée · 1 série",
+      "startPosition": "Matériel — mur de bloc",
+      "execution": "2 à 3 blocs · effort 6 à 7/10. introduire progressivement des prises et des mouvements plus exigeants, sans tentative maximale ni recherche de l'échec. Récupérer suffisamment entre les blocs.",
+      "counting": "6 minutes.",
+      "precautions": "Sans douleur, sans supination contre résistance. Ne pas forcer ni aller à l’échec.",
+      "instructions": "6 minutes."
+    },
+    {
+      "id": "shared-bloc-23",
+      "name": "Récupération avant séance",
+      "mode": "time",
+      "value": 120,
+      "categories": [
+        "climbing"
+      ],
+      "equipment": "bodyweight",
+      "difficulty": 2,
+      "wrist": "low",
+      "knee": "low",
+      "back": "low",
+      "description": "Récupération · récupération chronométrée · 1 série",
+      "startPosition": "Matériel — aucun",
+      "execution": "relâcher les bras et les mains, récupérer avant le premier bloc difficile.",
+      "counting": "2 minutes.",
+      "precautions": "Sans douleur, sans supination contre résistance. Ne pas forcer ni aller à l’échec.",
+      "instructions": "2 minutes."
     }
   ],
   "circuits": [
@@ -61,6 +530,154 @@
           "exerciseId": "shared-ex-demo-heel-taps",
           "mode": "reps",
           "value": 12
+        }
+      ]
+    },
+    {
+      "id": "shared-bloc-warmup",
+      "name": "Échauffement escalade – Bloc",
+      "rounds": 1,
+      "preparation": 4,
+      "restExercise": 0,
+      "restRound": 0,
+      "items": [
+        {
+          "id": "bloc-step-1",
+          "exerciseId": "shared-bloc-01",
+          "mode": "reps",
+          "value": 20
+        },
+        {
+          "id": "bloc-step-2",
+          "exerciseId": "shared-bloc-02",
+          "mode": "reps",
+          "value": 20
+        },
+        {
+          "id": "bloc-step-3",
+          "exerciseId": "shared-bloc-03",
+          "mode": "reps",
+          "value": 20
+        },
+        {
+          "id": "bloc-step-4",
+          "exerciseId": "shared-bloc-04",
+          "mode": "reps",
+          "value": 20
+        },
+        {
+          "id": "bloc-step-5",
+          "exerciseId": "shared-bloc-05",
+          "mode": "reps",
+          "value": 20
+        },
+        {
+          "id": "bloc-step-6",
+          "exerciseId": "shared-bloc-06",
+          "mode": "reps",
+          "value": 20
+        },
+        {
+          "id": "bloc-step-7",
+          "exerciseId": "shared-bloc-07",
+          "mode": "reps",
+          "value": 40
+        },
+        {
+          "id": "bloc-step-8",
+          "exerciseId": "shared-bloc-08",
+          "mode": "reps",
+          "value": 15
+        },
+        {
+          "id": "bloc-step-9",
+          "exerciseId": "ex-band-pullapart",
+          "mode": "reps",
+          "value": 15
+        },
+        {
+          "id": "bloc-step-10",
+          "exerciseId": "shared-bloc-10",
+          "mode": "reps",
+          "value": 10
+        },
+        {
+          "id": "bloc-step-11",
+          "exerciseId": "shared-bloc-11",
+          "mode": "reps",
+          "value": 15
+        },
+        {
+          "id": "bloc-step-12",
+          "exerciseId": "shared-bloc-12",
+          "mode": "reps",
+          "value": 15
+        },
+        {
+          "id": "bloc-step-13",
+          "exerciseId": "shared-bloc-13",
+          "mode": "reps",
+          "value": 15
+        },
+        {
+          "id": "bloc-step-14",
+          "exerciseId": "shared-bloc-14",
+          "mode": "reps",
+          "value": 20
+        },
+        {
+          "id": "bloc-step-15",
+          "exerciseId": "shared-bloc-15",
+          "mode": "reps",
+          "value": 10
+        },
+        {
+          "id": "bloc-step-16",
+          "exerciseId": "shared-bloc-16",
+          "mode": "reps",
+          "value": 30
+        },
+        {
+          "id": "bloc-step-17",
+          "exerciseId": "shared-bloc-17",
+          "mode": "reps",
+          "value": 30
+        },
+        {
+          "id": "bloc-step-18",
+          "exerciseId": "shared-bloc-18",
+          "mode": "reps",
+          "value": 20
+        },
+        {
+          "id": "bloc-step-19",
+          "exerciseId": "shared-bloc-19",
+          "mode": "reps",
+          "value": 20
+        },
+        {
+          "id": "bloc-step-20",
+          "exerciseId": "shared-bloc-20",
+          "mode": "time",
+          "value": 240
+        },
+        {
+          "id": "bloc-step-21",
+          "exerciseId": "shared-bloc-21",
+          "mode": "time",
+          "value": 300
+        },
+        {
+          "id": "bloc-step-22",
+          "exerciseId": "shared-bloc-22",
+          "mode": "time",
+          "value": 360
+        },
+        {
+          "id": "bloc-step-23",
+          "exerciseId": "shared-bloc-23",
+          "mode": "time",
+          "value": 120
         }
       ]
     }

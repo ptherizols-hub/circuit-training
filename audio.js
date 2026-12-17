@@ -12,8 +12,8 @@ export function speakEnglish(text,settings={},onError=()=>{},priority='normal'){
   if(!synth||!globalThis.SpeechSynthesisUtterance){onError();return false;}
   if(priority==='cue'&&(activeUtterance||synth.speaking||synth.pending))return false;
   if(priority!=='cue')cancelSpeech();
-  const u=new SpeechSynthesisUtterance(text),v=chooseVoice(synth.getVoices(),settings.voiceURI);
-  u.lang=v?.lang||'en-US';if(v)u.voice=v;u.rate=voiceRate(settings.voiceRate);u.pitch=1;
+  const u=new SpeechSynthesisUtterance(text),v=settings.french?null:chooseVoice(synth.getVoices(),settings.voiceURI);
+  u.lang=settings.french?'fr-FR':v?.lang||'en-US';if(v)u.voice=v;u.rate=voiceRate(settings.voiceRate);u.pitch=1;
   const clear=()=>{if(activeUtterance===u)activeUtterance=null;};
   u.onend=clear;u.onerror=e=>{clear();if(!['canceled','interrupted'].includes(e.error))onError();};
   activeUtterance=u;synth.speak(u);return true;

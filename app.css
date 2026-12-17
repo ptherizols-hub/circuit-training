@@ -149,3 +149,14 @@ hr.soft { border:0; border-top:1px solid var(--border); margin:18px 0; }
 .top-settings svg { width:24px; height:24px; }
 .top-settings:focus-visible { outline:1px solid var(--green); outline-offset:1px; }
 .profile-link{font:inherit;color:inherit;background:none;border:0;text-align:left;padding:4px 0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--green);text-underline-offset:4px}.profile-dialog{width:min(94vw,560px);max-height:85dvh;overflow:auto;background:#111b1c;color:#edf5f2;border:1px solid #354442;border-radius:20px;padding:0}.profile-dialog::backdrop{background:#0009}.profile-section{margin:0 0 18px}.profile-section h3{font-size:14px;color:#b9e889;margin:0 0 6px}.profile-section p{white-space:pre-wrap;line-height:1.55;margin:0}.profile-image{width:100%;max-height:320px;object-fit:contain;border-radius:12px;margin-bottom:16px}
+.climbing{padding:14px;gap:9px;grid-template-columns:minmax(0,1fr)}
+.climbing h1{font-size:clamp(20px,5.6vw,27px);line-height:1.13}
+.climbing .workout-top{font-size:13px;text-align:left;color:var(--green)}
+.climbing .btn{min-height:44px;padding:8px 11px;white-space:normal}
+.climbing p,.bloc-note{font-size:14px;line-height:1.35}
+.bloc-note{text-align:left}
+.bloc-status,.bloc-actions{display:flex;align-items:center;justify-content:center;gap:10px}
+.bloc-status{color:var(--green);font-size:17px}
+.bloc-status b{font-size:32px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bloc-actions button{flex:auto}
+.climbing svg{max-height:30dvh}
