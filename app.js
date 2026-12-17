@@ -6,7 +6,7 @@ import { englishVoices, voiceRate, speakEnglish } from './audio.js';
 import { launchWorkout } from './workout.js';
 import { CATEGORIES, EQUIPMENT, WRIST, DEFAULT_SETTINGS, enrichExercise } from './data.js';
 import { makeBackup, parseTransfer } from './transfer.js';
-import { openDB, getAll, getOne, putOne, deleteOne, applyTransfer } from './db.js';
+import { updateBlocWarmup, openDB, getAll, getOne, putOne, deleteOne, applyTransfer } from './db.js';
 import { estimateSeconds, formatDuration, formatCircuit, copyCircuit } from './circuit.js';
 
 const $ = selector => document.querySelector(selector);
@@ -159,7 +159,7 @@ async function confirmShared(button){
 function renderHome() {
   const favs = orderedCircuits(state.circuits).filter(c => c.favorite).slice(0,3);
   view.innerHTML = `
-    <section class="hero"><div class="eyebrow">TON ESPACE D'ENTRAÎNEMENT · V1.2</div>
+    <section class="hero"><div class="eyebrow">TON ESPACE D'ENTRAÎNEMENT · V1.2.1</div>
       <h1>Construis.<br><em>Progresse.</em></h1>
       <p>Compose des circuits à ton rythme, avec les exercices que tu connais.</p>
       <button class="btn primary" data-action="new-circuit">${glyph('plus')} Créer un circuit ${glyph('arrow')}</button>
@@ -176,7 +176,7 @@ function renderHome() {
     <div class="section-heading"><h2>Mes favoris</h2><button class="text-button" data-action="show-circuits">Voir les circuits →</button></div>
     <div class="card-list">${favs.length ? favs.map(c => circuitCard(c, true)).join('') : `<div class="empty compact"><p>Ajoute un circuit à tes favoris pour le retrouver ici.</p><button class="btn secondary tiny" data-action="show-circuits">Voir mes circuits</button></div>`}</div>
     <div class="section-heading"><h2>Dernière séance</h2></div>${state.sessions.length?historyCard(sortedSessions()[0]):'<p class="card-sub">Aucune séance enregistrée.</p>'}
-    <div class="info-note"><strong>Version 1.2.</strong> Tu peux gérer tes exercices et tes circuits. Le moteur de séance est disponible. Générateur disponible. Historique et sauvegardes disponibles.</div>`;
+    <div class="info-note"><strong>Version 1.2.1.</strong> Tu peux gérer tes exercices et tes circuits. Le moteur de séance est disponible. Générateur disponible. Historique et sauvegardes disponibles.</div>`;
 }
 function renderExercises() {
   const categories = [{id:'all',label:'Tous'}, {id:'favorites',label:'Favoris'}, ...CATEGORIES, {id:'archived',label:'Archivés'}];
@@ -558,6 +558,7 @@ async function start() {
   globalThis.speechSynthesis?.addEventListener('voiceschanged',refreshVoices);
   try {
     await openDB();
+    await updateBlocWarmup();
     await loadState();render();
     void refreshShared();
     document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-sharedLastCheck>30000&&!sharedImporting)void refreshShared();});

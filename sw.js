@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'circuit-static-v1.2';
+const CACHE_VERSION = 'circuit-static-v1.2.1';
 const ASSETS = [
   './', './index.html', './bloc.js', './diagrams.js', './app.css', './app.js', './data.js', './profiles.js', './db.js',
   './circuit.js', './session.js', './workout.js', './audio.js', './generator.js', './transfer.js', './shared-library.js', './manifest.webmanifest', './assets/icon-192.png', './assets/icon-512.png',

@@ -428,86 +428,6 @@
       "counting": "10 par main.",
       "precautions": "Effort 3 à 4/10, résistance adaptée à l’amplitude. Sans douleur, sans supination contre résistance. Ne pas forcer ni aller à l’échec.",
       "instructions": "10 par main."
-    },
-    {
-      "id": "shared-bloc-20",
-      "name": "Escalade : blocs très faciles",
-      "mode": "time",
-      "value": 240,
-      "categories": [
-        "climbing"
-      ],
-      "equipment": "bodyweight",
-      "difficulty": 1,
-      "wrist": "high",
-      "knee": "moderate",
-      "back": "moderate",
-      "description": "Corps entier, doigts et appuis · activité chronométrée · 1 série",
-      "startPosition": "Matériel — mur de bloc",
-      "execution": "3 blocs · effort 2 à 3/10. grosses prises, dalle ou mur vertical, mouvements fluides et contrôlés. Privilégier la précision des pieds et une faible sollicitation des doigts.",
-      "counting": "4 minutes.",
-      "precautions": "Sans douleur, sans supination contre résistance. Ne pas forcer ni aller à l’échec.",
-      "instructions": "4 minutes."
-    },
-    {
-      "id": "shared-bloc-21",
-      "name": "Escalade : blocs intermédiaires",
-      "mode": "time",
-      "value": 300,
-      "categories": [
-        "climbing"
-      ],
-      "equipment": "bodyweight",
-      "difficulty": 2,
-      "wrist": "high",
-      "knee": "moderate",
-      "back": "moderate",
-      "description": "Corps entier, doigts et appuis · activité chronométrée · 1 série",
-      "startPosition": "Matériel — mur de bloc",
-      "execution": "2 à 3 blocs · effort 4 à 5/10. augmenter progressivement la difficulté, introduire les dévers légers et diversifier les types de prises. Prévoir des récupérations courtes entre les blocs.",
-      "counting": "5 minutes.",
-      "precautions": "Sans douleur, sans supination contre résistance. Ne pas forcer ni aller à l’échec.",
-      "instructions": "5 minutes."
-    },
-    {
-      "id": "shared-bloc-22",
-      "name": "Escalade : blocs d'activation",
-      "mode": "time",
-      "value": 360,
-      "categories": [
-        "climbing"
-      ],
-      "equipment": "bodyweight",
-      "difficulty": 2,
-      "wrist": "high",
-      "knee": "moderate",
-      "back": "moderate",
-      "description": "Corps entier, doigts et appuis · activité chronométrée · 1 série",
-      "startPosition": "Matériel — mur de bloc",
-      "execution": "2 à 3 blocs · effort 6 à 7/10. introduire progressivement des prises et des mouvements plus exigeants, sans tentative maximale ni recherche de l'échec. Récupérer suffisamment entre les blocs.",
-      "counting": "6 minutes.",
-      "precautions": "Sans douleur, sans supination contre résistance. Ne pas forcer ni aller à l’échec.",
-      "instructions": "6 minutes."
-    },
-    {
-      "id": "shared-bloc-23",
-      "name": "Récupération avant séance",
-      "mode": "time",
-      "value": 120,
-      "categories": [
-        "climbing"
-      ],
-      "equipment": "bodyweight",
-      "difficulty": 2,
-      "wrist": "low",
-      "knee": "low",
-      "back": "low",
-      "description": "Récupération · récupération chronométrée · 1 série",
-      "startPosition": "Matériel — aucun",
-      "execution": "relâcher les bras et les mains, récupérer avant le premier bloc difficile.",
-      "counting": "2 minutes.",
-      "precautions": "Sans douleur, sans supination contre résistance. Ne pas forcer ni aller à l’échec.",
-      "instructions": "2 minutes."
     }
   ],
   "circuits": [
@@ -654,30 +574,6 @@
           "exerciseId": "shared-bloc-19",
           "mode": "reps",
           "value": 20
-        },
-        {
-          "id": "bloc-step-20",
-          "exerciseId": "shared-bloc-20",
-          "mode": "time",
-          "value": 240
-        },
-        {
-          "id": "bloc-step-21",
-          "exerciseId": "shared-bloc-21",
-          "mode": "time",
-          "value": 300
-        },
-        {
-          "id": "bloc-step-22",
-          "exerciseId": "shared-bloc-22",
-          "mode": "time",
-          "value": 360
-        },
-        {
-          "id": "bloc-step-23",
-          "exerciseId": "shared-bloc-23",
-          "mode": "time",
-          "value": 120
         }
       ]
     }

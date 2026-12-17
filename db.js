@@ -45,3 +45,23 @@ export const putOne = (store, value) => transaction(store, 'readwrite', os => os
 export const deleteOne = (store, id) => transaction(store, 'readwrite', os => os.delete(id));
 // Toutes les écritures d'un import sont atomiques, y compris une restauration.
 export async function applyTransfer(plan){const db=await openDB();return new Promise((resolve,reject)=>{const tx=db.transaction(['exercises','circuits','sessions','settings'],'readwrite');tx.oncomplete=resolve;tx.onabort=()=>reject(tx.error||Error('Import annulé'));tx.onerror=()=>{};try{for(const key of ['exercises','circuits','sessions','settings']){const os=tx.objectStore(key);if(plan.restore)os.clear();const rows=key==='settings'?(plan.settings?[plan.settings]:[]):plan[key];for(const row of rows)os.add(row);}}catch(e){tx.abort();reject(e);}});}
+
+// Retirer uniquement les étapes d'origine du circuit partagé, jamais ses copies ou les séances.
+export function trimBlocWarmup(circuit) {
+  if (circuit?.id !== 'shared-bloc-warmup') return circuit;
+  const items = circuit.items.filter(item => {
+    const n = /^bloc-step-(2[0-3])$/.exec(item.id)?.[1];
+    return !n || item.exerciseId !== 'shared-bloc-' + n;
+  });
+  return items.length && items.length !== circuit.items.length ? {...circuit, items} : circuit;
+}
+export function updateBlocWarmup() {
+  return transaction('circuits', 'readwrite', store => {
+    const request = store.get('shared-bloc-warmup');
+    request.addEventListener('success', () => {
+      const updated = trimBlocWarmup(request.result);
+      if (updated !== request.result) store.put(updated);
+    });
+    return request;
+  });
+}
