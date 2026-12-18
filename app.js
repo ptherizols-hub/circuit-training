@@ -1,3 +1,4 @@
+import {gearName} from './gear.js';
 import {guided,section,guide} from './bloc.js';
 import {PROFILE_FIELDS,showProfile,profileHTML} from './profiles.js';
 import {fetchCatalog,availableCatalog,planSharedImport} from './shared-library.js';
@@ -119,7 +120,7 @@ function showSharedList(root,catalog){
   const n=availableCatalog(catalog,state);
   const check=(x,kind)=>`<label class="checkbox-pill"><input type="checkbox" data-kind="${kind}" value="${escapeHTML(x.id)}" checked> ${escapeHTML(x.name)}</label>`;
   const nameById=id=>catalog.exercises.find(e=>e.id===id)?.name||id;
-  const exerciseCards=n.exercises.map(e=>`<div class="info-note">${check(e,'exercises')}<p class="card-sub">${escapeHTML(formatValue(e.mode,e.value))} · ${escapeHTML(equipmentLabel(e.equipment))}</p><details><summary>Voir la fiche</summary>${profileHTML(e)}</details></div>`).join('');
+  const exerciseCards=n.exercises.map(e=>`<div class="info-note">${check(e,'exercises')}<p class="card-sub">${escapeHTML(formatValue(e.mode,e.value))} · ${escapeHTML(gearName(e.id)||equipmentLabel(e.equipment))}</p><details><summary>Voir la fiche</summary>${profileHTML(e)}</details></div>`).join('');
   const circuitCards=n.circuits.map(c=>`<div class="info-note">${check(c,'circuits')}<p class="card-sub">${c.rounds} tour(s) · ${escapeHTML(formatDuration(estimateSeconds(c)))}</p><details><summary>Voir le circuit</summary><p>${c.items.map(i=>`${escapeHTML(nameById(i.exerciseId))} · ${escapeHTML(formatValue(i.mode,i.value))}`).join('<br>')}</p></details></div>`).join('');
   root.innerHTML=exerciseCards||circuitCards?`${n.circuits.some(c=>c.id==='shared-bloc-warmup')?'<button class="btn primary full" data-action="import-bloc">Importer uniquement l’échauffement escalade</button>':''}<p>Choisis les éléments à ajouter à ta bibliothèque locale.</p><div id="shared-list">${exerciseCards?`<h3>Exercices</h3>${exerciseCards}`:''}${circuitCards?`<h3>Circuits</h3>${circuitCards}`:''}</div><div id="shared-preview" aria-live="polite"></div><button id="shared-confirm" class="btn primary full" data-action="confirm-shared">Importer la sélection</button>`:'<p>Aucune nouveauté. Tous les éléments du catalogue sont déjà présents.</p>';
   updateSharedPreview();
@@ -159,7 +160,7 @@ async function confirmShared(button){
 function renderHome() {
   const favs = orderedCircuits(state.circuits).filter(c => c.favorite).slice(0,3);
   view.innerHTML = `
-    <section class="hero"><div class="eyebrow">TON ESPACE D'ENTRAÎNEMENT · V1.2.1</div>
+    <section class="hero"><div class="eyebrow">TON ESPACE D'ENTRAÎNEMENT · V1.2.2</div>
       <h1>Construis.<br><em>Progresse.</em></h1>
       <p>Compose des circuits à ton rythme, avec les exercices que tu connais.</p>
       <button class="btn primary" data-action="new-circuit">${glyph('plus')} Créer un circuit ${glyph('arrow')}</button>
@@ -176,7 +177,7 @@ function renderHome() {
     <div class="section-heading"><h2>Mes favoris</h2><button class="text-button" data-action="show-circuits">Voir les circuits →</button></div>
     <div class="card-list">${favs.length ? favs.map(c => circuitCard(c, true)).join('') : `<div class="empty compact"><p>Ajoute un circuit à tes favoris pour le retrouver ici.</p><button class="btn secondary tiny" data-action="show-circuits">Voir mes circuits</button></div>`}</div>
     <div class="section-heading"><h2>Dernière séance</h2></div>${state.sessions.length?historyCard(sortedSessions()[0]):'<p class="card-sub">Aucune séance enregistrée.</p>'}
-    <div class="info-note"><strong>Version 1.2.1.</strong> Tu peux gérer tes exercices et tes circuits. Le moteur de séance est disponible. Générateur disponible. Historique et sauvegardes disponibles.</div>`;
+    <div class="info-note"><strong>Version 1.2.2.</strong> Tu peux gérer tes exercices et tes circuits. Le moteur de séance est disponible. Générateur disponible. Historique et sauvegardes disponibles.</div>`;
 }
 function renderExercises() {
   const categories = [{id:'all',label:'Tous'}, {id:'favorites',label:'Favoris'}, ...CATEGORIES, {id:'archived',label:'Archivés'}];
@@ -210,7 +211,7 @@ function renderExerciseResults() {
 function exerciseCard(ex) {
   return `<article class="exercise-card"><div class="card-upper"><div><h3><button type="button" class="profile-link" data-action="exercise-profile" data-id="${escapeHTML(ex.id)}">${escapeHTML(ex.name)} <span aria-hidden="true">ⓘ</span></button></h3><div class="pill-row">${ex.categories.slice(0,3).map(c => `<span class="pill">${escapeHTML(catLabel(c))}</span>`).join('')}${ex.archived ? '<span class="pill blue">Archivé</span>':''}</div></div>
     ${iconButton('toggle-ex-fav', ex.id, ex.favorite?'Retirer des favoris':'Ajouter aux favoris', 'heart', ex.favorite?'green':'')}</div>
-    <p class="card-sub" style="margin-top:11px">${escapeHTML(equipmentLabel(ex.equipment))} · Niveau ${ex.difficulty??'inconnu'} · Poignets : ${escapeHTML(wristLabel(ex.wrist).toLowerCase())} · Genoux : ${escapeHTML(wristLabel(ex.knee).toLowerCase())} · Lombaires : ${escapeHTML(wristLabel(ex.back).toLowerCase())}</p>
+    <p class="card-sub" style="margin-top:11px">${escapeHTML(gearName(ex.id)||equipmentLabel(ex.equipment))} · Niveau ${ex.difficulty??'inconnu'} · Poignets : ${escapeHTML(wristLabel(ex.wrist).toLowerCase())} · Genoux : ${escapeHTML(wristLabel(ex.knee).toLowerCase())} · Lombaires : ${escapeHTML(wristLabel(ex.back).toLowerCase())}</p>
     <div class="card-footer"><div><strong>${formatValue(ex.mode, ex.value)}</strong><span class="subline">${ex.mode==='time'?'Chronométré':'Répétitions'}</span></div>
     <div class="card-actions">${ex.archived ? iconButton('restore-exercise',ex.id,'Restaurer','archive') : ''}${iconButton('edit-exercise',ex.id,'Modifier','edit')}${iconButton('delete-exercise',ex.id,ex.archived?'Supprimer définitivement':'Supprimer','trash','danger')}</div></div></article>`;
 }

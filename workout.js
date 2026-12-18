@@ -1,3 +1,4 @@
+import {equipmentFor,preparation} from './gear.js';
 import {guided,number,section,guide,stages} from './bloc.js';
 import {drawing} from './diagrams.js';
 import {showProfile} from './profiles.js';
@@ -42,7 +43,7 @@ export function launchWorkout(circuit,exercises,settings,onClose,copyText,onSave
      d.innerHTML=`<section class="workout-panel climbing">
        <div class="workout-top"><strong>${section(s.exerciseId)} · ${session.index+1}/${session.steps.length}</strong>${button('stop','Arrêter','danger tiny').replace('disabled','')}</div>
        <h1>${esc(s.name)}</h1>
-       <p>${esc(ex.startPosition||'')}</p>
+       ${equipmentFor(s.exerciseId)||`<p>${esc(ex.startPosition||'')}</p>`}
        ${drawing(number(s.exerciseId))}
        <div class="bloc-status"><b id="workout-count"></b><strong>${session.paused?'Pause':!work?'Préparation':timed?'Temps restant':esc(part.label)}</strong></div>
        <div class="bloc-note">${esc(ex.execution||ex.instructions)}</div>
@@ -74,5 +75,5 @@ export function launchWorkout(circuit,exercises,settings,onClose,copyText,onSave
  if(a==='complete'&&session.phase==='work')session.advance(true,now);
  if(a==='skip'){if(session.phase!=='work')session.work(now);session.advance(false,now);}
  if(a==='next')session.next(now);if(a==='previous'){if(stage>0)stage--;else session.previous(now);}}lastTick=now;update();});
- d.innerHTML=`<section class="workout-panel"><div class="eyebrow">PRÊT À COMMENCER</div><h1>${esc(circuit.name)}</h1>${warmup?'<p>Progression sans douleur, sans échec ni contraction maximale. Évite la congestion et les supinations contre résistance. Passe tout mouvement inconfortable.</p>':''}<p>${circuit.rounds} tour(s) · ${circuit.items.length} exercices</p><p>Désactive le mode silencieux de l’iPhone pour entendre les annonces. Démarre séparément ton entraînement sur Apple Watch si nécessaire.</p><button class="btn primary full" data-w="start">Démarrer</button><button class="btn ghost full" data-w="close">Annuler</button></section>`;d.showModal();document.addEventListener('visibilitychange',visibility);window.addEventListener('beforeunload',before);
+ d.innerHTML=`<section class="workout-panel"><div class="eyebrow">PRÊT À COMMENCER</div><h1>${esc(circuit.name)}</h1>${warmup?preparation(circuit):''}${warmup?'<p>Progression sans douleur, sans échec ni contraction maximale. Évite la congestion et les supinations contre résistance. Passe tout mouvement inconfortable.</p>':''}<p>${circuit.rounds} tour(s) · ${circuit.items.length} exercices</p><p>Désactive le mode silencieux de l’iPhone pour entendre les annonces. Démarre séparément ton entraînement sur Apple Watch si nécessaire.</p><button class="btn primary full" data-w="start">Démarrer</button><button class="btn ghost full" data-w="close">Annuler</button></section>`;d.showModal();document.addEventListener('visibilitychange',visibility);window.addEventListener('beforeunload',before);
 }

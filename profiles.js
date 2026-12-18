@@ -1,3 +1,4 @@
+import {equipmentFor} from './gear.js';
 import {drawing} from './diagrams.js';
 import {number} from './bloc.js';
 export const PROFILES = {
@@ -252,6 +253,6 @@ export function profileHTML(e){
  const content=[...PROFILE_FIELDS,['instructions','Consigne courte']].filter(([key])=>typeof e[key]==='string'&&e[key].trim()).map(([key,label])=>`<section class="profile-section"><h3>${label}</h3><p>${esc(e[key])}</p></section>`).join('');
  const illustration=typeof e.illustration==='string'&&/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(e.illustration)?`<img class="profile-image" alt="Illustration de l’exercice" src="${esc(e.illustration)}">`:'';
  const diagram=e.illustration===null?'':drawing(number(e.id));
- return (illustration||diagram)+content||'<p class="card-sub">Aucune description renseignée. Tu peux ajouter une fiche dans la bibliothèque.</p>';
+ return equipmentFor(e.id)+(illustration||diagram)+content||'<p class="card-sub">Aucune description renseignée. Tu peux ajouter une fiche dans la bibliothèque.</p>';
 }
 export function showProfile(e){if(!e)return;const d=document.createElement('dialog');d.className='profile-dialog';d.innerHTML=`<div class="modal-head"><div><div class="eyebrow">FICHE EXERCICE</div><h2>${esc(e.name)}</h2></div><button type="button" class="btn secondary tiny" data-close-profile>Fermer</button></div><div class="modal-body">${profileHTML(e)}</div>`;document.body.append(d);d.querySelector('[data-close-profile]').onclick=()=>d.close();d.addEventListener('close',()=>d.remove(),{once:true});d.showModal();return d;}

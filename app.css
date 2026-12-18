@@ -160,3 +160,10 @@ hr.soft { border:0; border-top:1px solid var(--border); margin:18px 0; }
 .bloc-status b{font-size:32px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .bloc-actions button{flex:auto}
 .climbing svg{max-height:30dvh}
+.gear-card{background:#162b2c;color:#f3faf9;border:1px solid #335250;padding:9px 12px;border-radius:14px;display:grid;gap:6px;text-align:left;font-size:15px;line-height:1.25}
+.gear-row{display:flex;align-items:center;gap:12px}
+.gear-row svg{width:50px;height:40px;flex:none;padding:2px;background:#f4f8f6;border-radius:9px}
+.gear-card small{display:block;color:#b9d1cf;font-size:13px;margin-top:2px}
+.gear-card.kit{gap:10px}
+.kit>small{border-top:1px solid #335250;padding-top:9px}
+.profile-dialog .gear-card,.modal-body .gear-card{margin-bottom:10px}

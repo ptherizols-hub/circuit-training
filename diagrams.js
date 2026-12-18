@@ -1,5 +1,6 @@
+import {gearColor} from './gear.js';
 // Fixed geometry only. No user-supplied SVG is injected.
-const ink='#193447',skin='#c17c55',shirt='#12736f',band='#bc3971',accent='#da5018';
+const ink='#193447',skin='#c17c55',shirt='#12736f',band='GEAR_COLOR',accent='#da5018';
 const path=(d,c=ink,w=3,attr='')=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" ${attr}/>`;
 const dot=(x,y,r,c=skin,ry=r)=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${ry}" fill="${c}"/>`;
 const group=(s,t)=>`<g transform="${t}">${s}</g>`;
@@ -42,7 +43,7 @@ function tendon(b){
 }
 function fingers(b){
  const tips=b?[[-75,87],[-44,33],[-6,15],[31,29],[64,59]]:[[-52,96],[-23,42],[-6,27],[11,39],[28,59]];
- return path('M0 183V135',skin,40)+dot(-3,116,39,skin,46)+tips.map(([x,y],i)=>path('M'+(-34+16*i)+' 107L'+x+' '+y,skin,13)).join('')+path('M'+tips.join('L'),band,5)+tips.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="8" fill="${skin}" stroke="${band}" stroke-width="4"/>`).join('')+mirror(arrow(b?'M80 108L56 98':'M43 69L72 48'));
+ return path('M0 183V135',skin,40)+dot(-3,116,39,skin,46)+tips.map(([x,y],i)=>path('M'+(-34+16*i)+' 107L'+x+' '+y,skin,13)).join('')+tips.map(([x,y])=>path('M-3 89L'+x+' '+y,band,5)).join('')+tips.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="8" fill="${skin}" stroke="${band}" stroke-width="4"/>`).join('')+mirror(arrow(b?'M80 108L56 98':'M43 69L72 48'));
 }
 function wrist(n,b){
  const y=b?43:83;
@@ -53,5 +54,5 @@ let serial=0;
 export function drawing(n){
  if(!labels[n])return '';
  const parts=labels[n].split('|'),w=parts.length*212;
- return `<svg role="img" aria-label="${parts.join(' puis ')}" viewBox="0 -18 ${w} 252" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round" style="display:block;width:100%;background:#f4f8f6;border-radius:14px"><defs><marker id="tip" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path fill="${accent}" d="M0 0L5 2.5 0 5Z"/></marker></defs>${parts.map((t,i)=>group(pose(n,i)+`<text y="224" text-anchor="middle" fill="${ink}" font-family="system-ui" font-size="16" font-weight="650">${t}</text>`,'translate('+(106+212*i)+' 0)')).join('')}</svg>`.replaceAll("tip","tip"+(++serial));
+ return `<svg role="img" aria-label="${parts.join(' puis ')}" viewBox="0 -18 ${w} 252" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round" style="display:block;width:100%;background:#f4f8f6;border-radius:14px"><defs><marker id="tip" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path fill="${accent}" d="M0 0L5 2.5 0 5Z"/></marker></defs>${parts.map((t,i)=>group(pose(n,i)+`<text y="224" text-anchor="middle" fill="${ink}" font-family="system-ui" font-size="16" font-weight="650">${t}</text>`,'translate('+(106+212*i)+' 0)')).join('')}</svg>`.replaceAll(band,gearColor(n)||ink).replaceAll("tip","tip"+(++serial));
 }

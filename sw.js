@@ -1,6 +1,6 @@
-const CACHE_VERSION = 'circuit-static-v1.2.1';
+const CACHE_VERSION = 'circuit-static-v1.2.2';
 const ASSETS = [
-  './', './index.html', './bloc.js', './diagrams.js', './app.css', './app.js', './data.js', './profiles.js', './db.js',
+  './', './index.html', './gear.js', './bloc.js', './diagrams.js', './app.css', './app.js', './data.js', './profiles.js', './db.js',
   './circuit.js', './session.js', './workout.js', './audio.js', './generator.js', './transfer.js', './shared-library.js', './manifest.webmanifest', './assets/icon-192.png', './assets/icon-512.png',
 ];
 self.addEventListener('install', event => {
